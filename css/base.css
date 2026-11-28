@@ -1326,8 +1326,27 @@ spline-viewer::part(logo) {
         display: none !important;
     }
 
+    .section-framed {
+        overflow-x: clip;
+    }
+
+    .horizontal-divider {
+        left: 0;
+        right: 0;
+        top: 60px;
+    }
+
+    .horizontal-divider .line {
+        left: 0;
+        right: 0;
+    }
+
+    .horizontal-divider .diamond {
+        display: none;
+    }
+
     .horizontal-divider.divider-flex::before {
-        width: 0;
+        display: none;
     }
 
     .horizontal-divider.divider-flex .line-seg:first-child {

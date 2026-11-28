@@ -256,7 +256,7 @@
       <div class="hero-gradient-overlay"></div>
       <div class="hero-spotlight"></div>
       <spline-viewer class="hero-robot-3d"
-        data-url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"></spline-viewer>
+        url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"></spline-viewer>
     </div>
 
     <div class="hero-container">
@@ -1192,22 +1192,60 @@
         }
       }
 
-      // 3. Deferred loaders: Spline 3D (desktop only) + LeadConnector chat
-      function loadSpline() {
-        if (!isDesktop || document.getElementById('spline-viewer-module')) return;
-        const viewer = document.querySelector('spline-viewer[data-url]');
-        if (viewer) {
-          viewer.setAttribute('url', viewer.dataset.url);
-          viewer.addEventListener('load', () => {
-            const logo = viewer.shadowRoot && viewer.shadowRoot.querySelector('#logo');
-            if (logo) logo.remove();
-          }, { once: true });
+      // 3. Deferred loaders: Spline 3D (mobile + desktop) & watermark removal + LeadConnector chat
+      function stripSplineLogo(viewer) {
+        if (!viewer) return;
+        const cleanRoot = (root) => {
+          if (!root) return false;
+          if (!root.querySelector('#hide-spline-logo')) {
+            const st = document.createElement('style');
+            st.id = 'hide-spline-logo';
+            st.textContent = '#logo, a[href*="spline.design"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }';
+            root.appendChild(st);
+          }
+          const logo = root.querySelector('#logo');
+          if (logo) {
+            logo.remove();
+            return true;
+          }
+          return false;
+        };
+
+        const attach = () => {
+          if (!viewer.shadowRoot) return false;
+          if (!cleanRoot(viewer.shadowRoot)) {
+            const mo = new MutationObserver(() => {
+              if (cleanRoot(viewer.shadowRoot)) mo.disconnect();
+            });
+            mo.observe(viewer.shadowRoot, { childList: true, subtree: true });
+          }
+          return true;
+        };
+
+        if (!attach()) {
+          const poll = setInterval(() => {
+            if (attach()) clearInterval(poll);
+          }, 250);
+          setTimeout(() => clearInterval(poll), 15000);
         }
+      }
+
+      function loadSpline() {
+        if (document.getElementById('spline-viewer-module')) return;
+        const viewer = document.querySelector('spline-viewer');
         const s = document.createElement('script');
         s.type = 'module';
         s.id = 'spline-viewer-module';
         s.src = 'https://unpkg.com/@splinetool/viewer@1.9.7/build/spline-viewer.js';
+        s.addEventListener('load', () => {
+          if ('customElements' in window) {
+            customElements.whenDefined('spline-viewer').then(() => stripSplineLogo(viewer));
+          } else {
+            stripSplineLogo(viewer);
+          }
+        });
         document.head.appendChild(s);
+        stripSplineLogo(viewer);
       }
 
       function loadChat() {
