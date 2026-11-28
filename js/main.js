@@ -18,9 +18,11 @@ let isMenuOpen = false;
 const setMenuBtnState = (open) => {
   if (!menuBtn) return;
   menuBtn.innerHTML = open
-    ? '<i class="fa-solid fa-xmark"></i> CLOSE'
-    : '<i class="fa-solid fa-bars"></i> MENU';
+    ? '<svg class="icon icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> CLOSE'
+    : '<svg class="icon icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> MENU';
   menuBtn.classList.toggle('is-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  if (menuOverlay) menuOverlay.setAttribute('aria-hidden', String(!open));
 };
 
 const menuTl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
@@ -91,10 +93,15 @@ if (menuBtn && menuOverlay) {
   });
 }
 
-// ===== HERO & MENU TIME =====
+// ===== HERO & MENU TIME (CALGARY) =====
 function updateTime() {
   const now = new Date();
-  const timeStr = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit' });
+  const timeStr = now.toLocaleTimeString('en-US', {
+    timeZone: 'America/Edmonton',
+    hour12: true,
+    hour: '2-digit',
+    minute: '2-digit'
+  });
 
   const heroEl = document.getElementById('heroTime');
   const menuEl = document.getElementById('menuTime');
@@ -105,7 +112,7 @@ function updateTime() {
   if (contactEl) contactEl.textContent = timeStr;
 }
 updateTime();
-setInterval(updateTime, 1000);
+setInterval(updateTime, 15000);
 
 // ===== INTERACTIVE SPOTLIGHT =====
 const spotlight = document.querySelector('.hero-spotlight');
@@ -1113,8 +1120,9 @@ if (document.readyState === 'loading') {
       { x: 0, y: 0, z: -1200 }
     ];
 
+    let heroRafId = null;
     const heroRenderLoop = () => {
-      requestAnimationFrame(heroRenderLoop);
+      heroRafId = requestAnimationFrame(heroRenderLoop);
       const time = Date.now() * 0.0005;
 
       particleMesh.rotation.z = time * 0.05;
@@ -1145,7 +1153,17 @@ if (document.readyState === 'loading') {
 
       heroRenderer.render(heroScene, heroCamera);
     };
-    heroRenderLoop();
+    const heroObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !heroRafId) {
+          heroRenderLoop();
+        } else if (!entry.isIntersecting && heroRafId) {
+          cancelAnimationFrame(heroRafId);
+          heroRafId = null;
+        }
+      });
+    }, { threshold: 0 });
+    heroObs.observe(heroCanvasEl);
 
     window.addEventListener('resize', () => {
       heroCamera.aspect = window.innerWidth / window.innerHeight;
@@ -1406,8 +1424,9 @@ if (document.readyState === 'loading') {
 
     const rotationSpeed = 0.005;
 
+    let ctaGlobeRafId = null;
     const ctaRenderLoop = () => {
-      requestAnimationFrame(ctaRenderLoop);
+      ctaGlobeRafId = requestAnimationFrame(ctaRenderLoop);
 
       ctaGlobe.rotation.y += rotationSpeed;
       ctaGlobe.rotation.x += rotationSpeed * 0.3;
@@ -1415,7 +1434,17 @@ if (document.readyState === 'loading') {
 
       ctaRenderer.render(ctaScene, ctaCamera);
     };
-    ctaRenderLoop();
+    const ctaGlobeObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !ctaGlobeRafId) {
+          ctaRenderLoop();
+        } else if (!entry.isIntersecting && ctaGlobeRafId) {
+          cancelAnimationFrame(ctaGlobeRafId);
+          ctaGlobeRafId = null;
+        }
+      });
+    }, { threshold: 0 });
+    ctaGlobeObs.observe(ctaGlobeCanvas);
 
     window.addEventListener('resize', () => {
       const ctaContainer = ctaGlobeCanvas.parentElement;
@@ -1538,13 +1567,24 @@ if (document.readyState === 'loading') {
     window.addEventListener("resize", handleResize);
     handleResize();
 
+    let liquidRafId = null;
     const animate = () => {
       uniforms.time.value += 0.01;
       renderer.render(scene, camera);
-      requestAnimationFrame(animate);
+      liquidRafId = requestAnimationFrame(animate);
     };
 
-    animate();
+    const liquidObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !liquidRafId) {
+          animate();
+        } else if (!entry.isIntersecting && liquidRafId) {
+          cancelAnimationFrame(liquidRafId);
+          liquidRafId = null;
+        }
+      });
+    }, { threshold: 0 });
+    liquidObs.observe(ctaLiquidCanvas);
   }
 }
 
@@ -1665,13 +1705,24 @@ if (document.readyState === 'loading') {
     };
     window.addEventListener("mousemove", onMouseMove);
 
+    let paperRafId = null;
     const animate = () => {
-      requestAnimationFrame(animate);
+      paperRafId = requestAnimationFrame(animate);
       uniforms.iTime.value = clock.getElapsedTime();
       renderer.render(scene, camera);
     };
 
-    animate();
+    const paperObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !paperRafId) {
+          animate();
+        } else if (!entry.isIntersecting && paperRafId) {
+          cancelAnimationFrame(paperRafId);
+          paperRafId = null;
+        }
+      });
+    }, { threshold: 0 });
+    paperObs.observe(energyCanvas);
   }
 }
 
@@ -2085,7 +2136,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   // Check the pricing-grid which contains the related blog posts
   const pricingGrids = document.querySelectorAll('.pricing-grid');
-  
+
   if (pricingGrids.length > 0) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -2097,7 +2148,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dateEl) {
           const dateText = dateEl.textContent.trim(); // "June 08, 2026"
           const pub = new Date(dateText);
-          
+
           // Check if valid date and if it's in the future
           if (!isNaN(pub) && pub > today) {
             card.style.setProperty('display', 'none', 'important');

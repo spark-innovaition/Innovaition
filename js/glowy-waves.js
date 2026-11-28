@@ -116,7 +116,17 @@ document.addEventListener("DOMContentLoaded", () => {
         animationId = requestAnimationFrame(animate);
     };
 
-    animate();
+    const waveObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting && !animationId) {
+                animate();
+            } else if (!entry.isIntersecting && animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+        });
+    }, { threshold: 0 });
+    waveObserver.observe(canvas);
 
     // GSAP Entry Animations
     if (typeof gsap !== "undefined") {
@@ -125,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tl.from(".ph-badge", { y: 30, opacity: 0, duration: 1 }, 0.2)
             .from(".ph-title", { y: 40, opacity: 0 }, "-=0.8")
             .from(".ph-desc", { y: 20, opacity: 0 }, "-=1")
-            .from(".ph-btn-group .btn-main, .ph-btn-group .btn-outline", {
+            .from(".ph-btn-group .btn-main, .ph-btn-group .btn-outline, .ph-btn-group .cta-pill", {
                 y: 20, opacity: 0, stagger: 0.15
             }, "-=0.8")
             .from(".ph-highlights li", {
