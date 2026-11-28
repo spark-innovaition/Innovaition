@@ -5,11 +5,11 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DFBP0KV1TM"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-      gtag('config', 'G-DFBP0KV1TM');
+        gtag('config', 'G-DFBP0KV1TM');
     </script>
     <meta charset="UTF-8">
     <meta name="p:domain_verify" content="30fd42789d47180ed36a83ac09399087" />
@@ -194,7 +194,8 @@
 
         <canvas id="paper-shader-canvas"
             style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: none; background: #0a0a0a;"></canvas>
-        <img loading="lazy" decoding="async" src="images/new images/Abstract Light Figure.webp" alt="" class="canvas-mobile-bg" aria-hidden="true">
+        <img loading="lazy" decoding="async" src="images/new images/Abstract Light Figure.webp" alt=""
+            class="canvas-mobile-bg" aria-hidden="true">
 
         <div class="contact-divider-wrap">
             <div class="horizontal-divider light-lines divider-flex">
@@ -257,7 +258,8 @@
         <div class="footer-column-stack">
 
             <div class="fm-frame">
-                <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition" class="fm-footer-logo">
+                <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition"
+                    class="fm-footer-logo">
                 <p class="fm-tagline">
                     <strong>We help local businesses harness the power of AI</strong> to automate workflows, capture
                     every lead,
@@ -349,7 +351,8 @@
             <div class="footer-top">
 
                 <div class="footer-col brand-col">
-                    <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition" class="fm-footer-logo">
+                    <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition"
+                        class="fm-footer-logo">
                     <p style="font-size: 1.1rem; color: #888; line-height: 1.5;"><strong
                             style="color: #fff; font-weight: 600;">End-to-end AI automation for local
                             businesses.</strong> Built to eliminate admin work and fill your calendar.</p>
@@ -447,28 +450,28 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script defer src="js/main.js"></script>
-  <!-- LeadConnector chat widget -->
-  <!-- Deferred LeadConnector chat widget -->
-  <script>
-    (function () {
-      function loadChat() {
-        if (document.getElementById('leadconnector-widget')) return;
-        var s = document.createElement('script');
-        s.id = 'leadconnector-widget';
-        s.src = 'https://widgets.leadconnectorhq.com/loader.js';
-        s.setAttribute('data-resources-url', 'https://widgets.leadconnectorhq.com/chat-widget/loader.js');
-        s.setAttribute('data-widget-id', '6a1b3e8096c166bea6ef0637');
-        s.setAttribute('data-source', 'WEB_USER');
-        document.body.appendChild(s);
-      }
-      function defer(fn, delay) {
-        if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: delay });
-        else setTimeout(fn, delay);
-      }
-      if (document.readyState === 'complete') defer(loadChat, 2500);
-      else window.addEventListener('load', function () { defer(loadChat, 2500); });
-    })();
-  </script>
+    <!-- LeadConnector chat widget -->
+    <!-- Deferred LeadConnector chat widget -->
+    <script>
+        (function () {
+            function loadChat() {
+                if (document.getElementById('leadconnector-widget')) return;
+                var s = document.createElement('script');
+                s.id = 'leadconnector-widget';
+                s.src = 'https://widgets.leadconnectorhq.com/loader.js';
+                s.setAttribute('data-resources-url', 'https://widgets.leadconnectorhq.com/chat-widget/loader.js');
+                s.setAttribute('data-widget-id', '6a1b3e8096c166bea6ef0637');
+                s.setAttribute('data-source', 'WEB_USER');
+                document.body.appendChild(s);
+            }
+            function defer(fn, delay) {
+                if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: delay });
+                else setTimeout(fn, delay);
+            }
+            if (document.readyState === 'complete') defer(loadChat, 2500);
+            else window.addEventListener('load', function () { defer(loadChat, 2500); });
+        })();
+    </script>
 </body>
 
 </html>

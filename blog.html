@@ -2,126 +2,158 @@
 <html lang="en">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DFBP0KV1TM"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DFBP0KV1TM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-DFBP0KV1TM');
+  </script>
 
-      gtag('config', 'G-DFBP0KV1TM');
-    </script>
   <meta charset="UTF-8">
-  <meta name="p:domain_verify" content="30fd42789d47180ed36a83ac09399087" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="p:domain_verify" content="30fd42789d47180ed36a83ac09399087">
+
+  <title>Insights &amp; Strategies — Innovaition Automation Blog</title>
+  <meta name="description"
+    content="Practical AI automation guides, missed-call ROI breakdowns, HIPAA workflows, and local business growth strategies from Innovaition in Calgary.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Insights &amp; Strategies — Innovaition Automation Blog">
+  <meta property="og:description"
+    content="Explore playbooks on AI receptionists, unified inboxes, QuickBooks sync, and local business automation for clinics, salons, and home services.">
+  <meta property="og:image" content="images/Hero section background.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/webp" href="images/favicon.webp">
   <link rel="apple-touch-icon" href="images/favicon.webp">
-  <title>Insights & Strategies - Innovaition Automation</title>
+
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/space-grotesk.css">
-  <link rel="stylesheet" href="fonts/fa/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <style>
-    /* Dynamic Blog Filter Styles */
-    .blog-filter-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin: 40px auto 50px auto;
-      /* Added 40px top margin to fix flush spacing */
-      max-width: 1000px;
-      padding: 0 20px;
-    }
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    .filter-btn {
-      background: transparent;
-      border: 1px solid rgba(0, 0, 0, 0.15);
-      color: #000;
-      padding: 10px 20px;
-      border-radius: 100px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: rgba(0, 0, 0, 0.4);
-    }
-
-    .filter-btn.active {
-      background: #000;
-      color: #fff;
-      border-color: #000;
-    }
-
-    /* Guaranteed hiding class to prevent mobile media query overrides */
-    .hidden-post {
-      display: none !important;
-    }
-  </style>
+  <!-- Modular Stylesheets: Shared Base + Blog Suite -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/blog.css">
 </head>
 
 <body class="blog-page light-theme">
+  <!-- Inline SVG Sprite (replaces render-blocking Font Awesome library) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+    <symbol id="i-bars" viewBox="0 0 24 24">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24">
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7 7 17 7 17 17" />
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="2" y1="12" x2="22" y2="12" />
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <polygon points="6 4 20 12 6 20 6 4" />
+    </symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24">
+      <path
+        d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+    </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24">
+      <path
+        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+    </symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24">
+      <path
+        d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path
+        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path
+        d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+    </symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24">
+      <path
+        d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z" />
+    </symbol>
+    <symbol id="i-google" viewBox="0 0 24 24">
+      <path
+        d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+    </symbol>
+  </svg>
 
-  <div class="global-grid">
+  <div class="global-grid" aria-hidden="true">
     <div class="grid-line left"></div>
     <div class="grid-line right"></div>
   </div>
 
-  <nav class="navbar" style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+  <nav class="navbar" aria-label="Primary">
     <div class="nav-left">
-      <button class="menu-btn mobile-menu-btn" style="color: #000; border-color: rgba(0,0,0,0.2);">
-        <i class="fa-solid fa-bars"></i> MENU
+      <button class="menu-btn mobile-menu-btn" type="button" aria-expanded="false" aria-label="Open navigation menu">
+        <svg class="icon icon-stroke" aria-hidden="true">
+          <use href="#i-bars" />
+        </svg> MENU
       </button>
     </div>
 
     <div class="nav-center">
-      <a href="index.html" class="logo" style="color: #000;">
-        <img src="images/logo for white sections.webp" alt="Innovaition" class="logo-img">
+      <a href="index.html" class="logo">
+        <img src="images/logo for white sections.webp" alt="Innovaition" class="logo-img" width="160" height="40">
       </a>
     </div>
+
     <div class="nav-right">
       <div class="nav-avatar"></div>
       <a href="contact.html" class="cta-pill cta-pill-sm">
         <span class="cta-pill-text">Book a call</span>
         <span class="cta-pill-icon" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7" />
-            <polyline points="7 7 17 7 17 17" />
+          <svg class="icon icon-stroke" width="12" height="12">
+            <use href="#i-arrow-ur" />
           </svg>
         </span>
       </a>
     </div>
   </nav>
 
-  <div class="menu-overlay">
+  <div class="menu-overlay" aria-hidden="true">
     <div class="menu-grid">
       <div class="menu-col-left">
         <ul class="menu-nav-list">
-          <li class="menu-nav-item"><a href="index.html">HOME <i class="fa-solid fa-arrow-up-right"></i></a></li>
-          <li class="menu-nav-item"><a href="about.html">ABOUT US <i class="fa-solid fa-arrow-up-right"></i></a></li>
-          <li class="menu-nav-item"><a href="services.html">SERVICES <i class="fa-solid fa-arrow-up-right"></i></a></li>
-          <li class="menu-nav-item"><a href="industries.html">INDUSTRIES <i class="fa-solid fa-arrow-up-right"></i></a>
-          </li>
-          <li class="menu-nav-item"><a href="blog.html">BLOG <i class="fa-solid fa-arrow-up-right"></i></a></li>
-          <li class="menu-nav-item"><a href="contact.html">CONTACT US <i class="fa-solid fa-arrow-up-right"></i></a>
-          </li>
+          <li class="menu-nav-item"><a href="index.html">HOME <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="about.html">ABOUT US <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="services.html">SERVICES <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="industries.html">INDUSTRIES <svg class="icon icon-stroke"
+                aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="blog.html">BLOG <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="contact.html">CONTACT US <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
         </ul>
       </div>
       <div class="menu-col-right">
         <div class="menu-info-top">
           <h3 class="menu-vision-text">Discover the vision and<br>values driving Innovaition<br>forward</h3>
           <div class="menu-globe-widget">
-            <i class="fa-solid fa-globe"></i>
-            <span class="coords">62.328° N - 15.845° E</span>
+            <svg class="icon icon-stroke" aria-hidden="true">
+              <use href="#i-globe" />
+            </svg>
+            <span class="coords">50.876° N, 114.009° W</span>
           </div>
         </div>
         <div class="menu-info-bottom">
@@ -133,583 +165,557 @@
             </div>
             <div class="contact-block">
               <span class="meta-label">CONTACT ON</span>
-              <p>(855) 461-2447</p>
+              <p><a href="tel:+18554612447">(855) 461-2447</a></p>
               <a href="mailto:growth@innovaition.ca" class="menu-email">GROWTH@INNOVAITION.CA</a>
             </div>
           </div>
           <div class="menu-social-row">
             <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/" target="_blank"
-              aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" aria-label="Instagram"><i
-                class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" aria-label="TikTok"><i
-                class="fa-brands fa-tiktok"></i></a>
-            <a href="https://x.com/AI_InnovAItion" target="_blank" aria-label="X (Twitter)"><i
-                class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" aria-label="Pinterest"><i
-                class="fa-brands fa-pinterest"></i></a>
-            <a href="https://www.threads.com/@innovaition_ai?xmt=AQF0bJjYNcUroOSetEq2s9wvZsmsnwnPyalJeNqZ0_Mq1Gw"
-              target="_blank" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
-            <a href="https://www.google.com/search?sca_esv=b1a26de8ae204cfe&amp;rlz=1C1HKFL_enCA1196CA1196&amp;sxsrf=ANbL-n6HQkjr490y3WXaL_MoQVsXY2jKCQ%3A1777535752340&amp;q=innovAItion&amp;stick=H4sIAAAAAAAAAONgU1I1qLBIskhKSrI0s7RMSrQwSk6yMqgwNTQ3MjBNNDUzTbG0TDZPWcTKnZmXl1_m6FmSmZ8HAC8-xOE3AAAA&amp;mat=CVUVlP9gX_Ph&amp;ved=2ahUKEwje29_YjJWUAxXFETQIHW7hF48QrMcEegQIHBAC"
-              target="_blank" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+              rel="noopener noreferrer" aria-label="Facebook"><svg class="icon">
+                <use href="#i-fb" />
+              </svg></a>
+            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram"><svg class="icon">
+                <use href="#i-ig" />
+              </svg></a>
+            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+              aria-label="TikTok"><svg class="icon">
+                <use href="#i-tt" />
+              </svg></a>
+            <a href="https://x.com/AI_InnovAItion" target="_blank" rel="noopener noreferrer"
+              aria-label="X (Twitter)"><svg class="icon">
+                <use href="#i-x" />
+              </svg></a>
+            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest"><svg class="icon">
+                <use href="#i-pin" />
+              </svg></a>
+            <a href="https://www.threads.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+              aria-label="Threads"><svg class="icon">
+                <use href="#i-threads" />
+              </svg></a>
+            <a href="https://www.google.com/search?q=innovAItion+Calgary" target="_blank" rel="noopener noreferrer"
+              aria-label="Google Business Profile"><svg class="icon">
+                <use href="#i-google" />
+              </svg></a>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <section class="blog-hero-sec light-theme section-framed"
-    style="padding-top: 120px; padding-bottom: 50px; background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('images/Hero section background.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-    <div class="section-frame">
-      <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-        class="sf-line right"></span>
-      <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
-        class="sf-dia br"></span>
-    </div>
-    <div class="blog-hero-blur"></div>
-    <div class="blog-hero-content gs-reveal-up">
-      <h1 class="blog-hero-title left" style="font-size: clamp(5.5rem, 14vw, 11rem);">OUR</h1>
-      <h1 class="blog-hero-title right" style="font-size: clamp(5.5rem, 14vw, 11rem);">BLOG</h1>
-    </div>
-  </section>
-
-  <div class="blog-page-wrap">
-
-    <div id="dynamic-blog-filter" class="gs-reveal-up"></div>
-
-    <div class="blog-main-grid gs-reveal-up" id="blog-grid-container">
-
-      <a href="blog-holiday-autopilot-closure.html" class="b-card" data-publish="2026-12-10">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-holiday-autopilot-closure.png" alt="Holiday Autopilot Closure">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">HOLIDAY AUTOPILOT: KEEPING YOUR BUSINESS OPEN WHILE CLOSED</h3>
-          <span class="b-date">December 10, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-2027-automation-blueprint.html" class="b-card" data-publish="2026-12-01">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-2027-automation-blueprint.png" alt="2027 Automation Blueprint">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE 2027 AUTOMATION BLUEPRINT: INFRASTRUCTURE FOR SCALE</h3>
-          <span class="b-date">December 01, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-black-friday-service-automation.html" class="b-card" data-publish="2026-11-15">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-black-friday-service-automation.png" alt="Black Friday Service Automation">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">BLACK FRIDAY FOR SERVICE BUSINESSES: AUTOMATING HOLIDAY SALES</h3>
-          <span class="b-date">November 15, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-weather-volume-spikes.html" class="b-card" data-publish="2026-11-01">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-weather-volume-spikes.png" alt="Weather Volume Spikes">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE DEEP FREEZE BLUEPRINT: HANDLING WEATHER VOLUME SPIKES</h3>
-          <span class="b-date">November 01, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-thanksgiving-autopilot.html" class="b-card" data-publish="2026-10-05">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-thanksgiving-autopilot.png" alt="Thanksgiving Autopilot">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THANKSGIVING AUTOPILOT: TAKING A REAL HOLIDAY</h3>
-          <span class="b-date">October 05, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-stop-ghosting-leads.html" class="b-card" data-publish="2026-10-01">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-stop-ghosting-leads.png" alt="Stop Ghosting Your Leads">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">STOP GHOSTING YOUR LEADS: THE SCARY TRUTH ABOUT SLOW RESPONSE TIMES</h3>
-          <span class="b-date">October 01, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-q4-launchpad.html" class="b-card" data-publish="2026-09-20">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-q4-launchpad.png" alt="Q4 Launchpad">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE Q4 LAUNCHPAD: PREPARING FOR THE HOLIDAY RUSH</h3>
-          <span class="b-date">September 20, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-working-smarter-automation.html" class="b-card" data-publish="2026-09-03">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-working-smarter-automation.png" alt="Working Smarter Automation">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">WORKING SMARTER: THE LABOUR DAY GUIDE TO AUTOMATION</h3>
-          <span class="b-date">September 03, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-software-stack-consolidation.html" class="b-card" data-publish="2026-08-14">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-software-stack-consolidation.png" alt="Software Stack Consolidation">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE COST OF AN INEFFICIENT STACK: CLEANING UP BUSINESS SOFTWARE</h3>
-          <span class="b-date">August 14, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-pre-fall-scaling.html" class="b-card" data-publish="2026-08-04">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-pre-fall-scaling.png" alt="Pre-Fall Scaling">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE PRE-FALL SCALE: PREPPING YOUR BUSINESS FOR SEPTEMBER DEMAND</h3>
-          <span class="b-date">August 04, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-local-seo-automation.html" class="b-card" data-publish="2026-07-07">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-local-seo-automation.png" alt="Local SEO Automation">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE LOCAL SEO FLYWHEEL: HOW REPUTATION AUTOMATION DOMINATES GOOGLE MAPS</h3>
-          <span class="b-date">July 07, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-q3-automation-audit.html" class="b-card" data-publish="2026-07-05">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-q3-automation-audit.png" alt="Q3 Automation Audit">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE Q3 AUTOMATION AUDIT: PREPPING YOUR BUSINESS FOR THE FALL RUSH</h3>
-          <span class="b-date">July 05, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-calgary-event-scaling.html" class="b-card" data-publish="2026-07-02">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-calgary-event-scaling.png" alt="Calgary Event Scaling">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">SURVIVING THE STAMPEDE: HOW CALGARY BUSINESSES HANDLE THE 10-DAY RUSH</h3>
-          <span class="b-date">July 02, 2026</span>
-        </div>
-      </a>
-      <a href="blog-automation-roi-july.html" class="b-card" data-publish="2026-06-27">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-automation-roi-july.webp" alt="Mid-Year ROI Recap">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">MID-YEAR ROI RECAP</h3>
-          <span class="b-date">June 27, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-emergency-dispatch-automation.html" class="b-card" data-publish="2026-06-24">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-emergency-dispatch-automation.webp"
-            alt="Emergency Dispatch Automation">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">EMERGENCY DISPATCH AUTOMATION FOR CALGARY HVAC AND PLUMBING TEAMS</h3>
-          <span class="b-date">June 24, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-remote-business-management.html" class="b-card" data-publish="2026-06-23">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-remote-business-management.webp"
-            alt="Remote Business Management">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">BONNE SAINT-JEAN-BAPTISTE: REMOTE BUSINESS MANAGEMENT</h3>
-          <span class="b-date">June 23, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-community-innovation.html" class="b-card" data-publish="2026-06-19">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-community-innovation.webp" alt="Community Innovation">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">COMMUNITY INNOVATION: EMPOWERING INDIGENOUS BUSINESSES</h3>
-          <span class="b-date">June 19, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-collision-toronto-recap.html" class="b-card" data-publish="2026-06-18">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-collision-toronto-recap.webp"
-            alt="Collision Toronto Recap">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">COLLISION TORONTO RECAP</h3>
-          <span class="b-date">June 18, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-collision-predictive-analytics.html" class="b-card" data-publish="2026-06-17">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-collision-predictive-analytics.webp"
-            alt="Predictive Analytics">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">COLLISION DAY 2: PREDICTIVE ANALYTICS</h3>
-          <span class="b-date">June 17, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-collision-toronto-day-one.html" class="b-card" data-publish="2026-06-15">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-collision-toronto-day-one.webp"
-            alt="Collision Toronto Kickoff">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">COLLISION TORONTO KICKOFF</h3>
-          <span class="b-date">June 15, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-automate-ledger-syncing.html" class="b-card" data-publish="2026-06-15">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-automate-ledger-syncing.webp" alt="Ledger Syncing">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">ENDING "FRIDAY NIGHT MATH": AUTOMATED LEDGER SYNCING</h3>
-          <span class="b-date">June 15, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-centralized-communications.html" class="b-card" data-publish="2026-06-13">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-centralized-communications.webp"
-            alt="Centralized Business Communications">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">CENTRALIZED BUSINESS COMMUNICATIONS: MANAGE ALL CLIENT LEADS IN ONE PLACE</h3>
-          <span class="b-date">June 13, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-vancouver-expo-recap.html" class="b-card" data-publish="2026-06-05">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-vancouver-expo-recap.webp" alt="Vancouver Expo Takeaways">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">VANCOUVER EXPO TAKEAWAYS</h3>
-          <span class="b-date">June 05, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-automated-google-reviews.html" class="b-card" data-publish="2026-06-04">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-automated-google-reviews.webp" alt="5-Star Reviews">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE 5-STAR AUTOPILOT: AUTOMATING REVIEWS</h3>
-          <span class="b-date">June 04, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-vancouver-expo-day-one.html" class="b-card" data-publish="2026-06-03">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-vancouver-expo-day-one.webp" alt="Vancouver Expo Kickoff">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">VANCOUVER EXPO KICKOFF</h3>
-          <span class="b-date">June 03, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-hvac-dispatch-automation.html" class="b-card" data-publish="2026-05-29">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-hvac-dispatch-automation.webp" alt="HVAC Dispatch">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">SURVIVING THE SUMMER RUSH: AI DISPATCHING</h3>
-          <span class="b-date">May 29, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-unified-inbox-strategy.html" class="b-card" data-publish="2026-05-18">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-unified-inbox-strategy.webp" alt="Unified Inbox">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE APP-HOPPING EPIDEMIC: UNIFY YOUR INBOX</h3>
-          <span class="b-date">May 18, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-secure-healthcare-ai.html" class="b-card" data-publish="2026-05-11">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-secure-healthcare-ai.webp" alt="HIPAA-Compliant AI">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">PRIVACY BY DESIGN: HIPAA-COMPLIANT AI</h3>
-          <span class="b-date">May 11, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-autonomous-front-desk.html" class="b-card" data-publish="2026-04-26">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-autonomous-front-desk.webp" alt="Autonomous Front Desk">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE AUTONOMOUS FRONT DESK</h3>
-          <span class="b-date">April 26, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-true-cost-missed-call.html" class="b-card" data-publish="2026-04-25">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-true-cost-missed-call.webp" alt="Missed Call Cost">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">THE TRUE COST OF A MISSED CALL</h3>
-          <span class="b-date">April 25, 2026</span>
-        </div>
-      </a>
-
-      <a href="blog-clinic-ai-receptionist.html" class="b-card" data-publish="2025-11-17">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-clinic-ai-receptionist.webp" alt="AI Receptionist">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">SUPERCHARGING YOUR FRONT DESK: WHY CLINICS ARE ADDING AI RECEPTIONISTS</h3>
-          <span class="b-date">November 17, 2025</span>
-        </div>
-      </a>
-
-      <a href="blog-missed-call-roi.html" class="b-card" data-publish="2025-11-14">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-missed-call-roi.webp" alt="Mobile Phone Notifications">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">STOP LOSING CLIENTS TO VOICEMAIL: THE TRUE ROI OF MISSED CALL TEXT-BACKS</h3>
-          <span class="b-date">November 14, 2025</span>
-        </div>
-      </a>
-
-      <a href="blog-home-services-quotes.html" class="b-card" data-publish="2025-11-08">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-home-services-quotes.webp" alt="Field Service Tech">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">WHY HOME SERVICE BUSINESSES ARE AUTOMATING THEIR DISPATCH AND QUOTING</h3>
-          <span class="b-date">November 08, 2025</span>
-        </div>
-      </a>
-
-      <a href="blog-hipaa-compliance.html" class="b-card" data-publish="2025-10-29">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-hipaa-compliance.webp" alt="Data Security">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">HIPAA-COMPLIANT AUTOMATION: SECURING PATIENT DATA WHILE SCALING YOUR CLINIC</h3>
-          <span class="b-date">October 29, 2025</span>
-        </div>
-      </a>
-
-      <a href="blog-quickbooks-sync.html" class="b-card" data-publish="2025-10-22">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-quickbooks-sync.webp" alt="Accounting Charts">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">END OF DAY NIGHTMARES: AUTOMATING YOUR POS TO QUICKBOOKS PAYROLL SYNC</h3>
-          <span class="b-date">October 22, 2025</span>
-        </div>
-      </a>
-
-      <a href="blog-salon-retention.html" class="b-card" data-publish="2025-10-15">
-        <div class="b-img-wrap">
-          <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-salon-retention.webp" alt="Salon Treatment">
-        </div>
-        <div class="b-meta">
-          <h3 class="b-title">VIP RETENTION: HOW TO PUT YOUR SALON'S REBOOKING CAMPAIGNS ON AUTOPILOT</h3>
-          <span class="b-date">October 15, 2025</span>
-        </div>
-      </a>
-
-    </div>
-  </div>
-
-  <section class="contact-section dark-theme section-framed" id="contact">
-    <div class="section-frame light-lines">
-      <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-        class="sf-line right"></span>
-      <span class="sf-dia tl"></span><span class="sf-dia tr"></span>
-      <span class="sf-dia bl"></span><span class="sf-dia br"></span>
-    </div>
-
-    <canvas id="paper-shader-canvas"
-      style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: none; background: #0a0a0a;"></canvas>
-    <img loading="lazy" decoding="async" src="images/new images/Abstract Light Figure.webp" alt="" class="canvas-mobile-bg" aria-hidden="true">
-
-    <div class="contact-divider-wrap">
-      <div class="horizontal-divider light-lines divider-flex">
-        <div class="line-seg"></div>
-        <div class="badge">WE'RE HERE TO HELP</div>
-        <div class="line-seg"></div>
-        <div class="diamond left"></div>
-        <div class="diamond right"></div>
+  <main>
+    <section class="blog-hero-sec light-theme section-framed">
+      <div class="section-frame" aria-hidden="true">
+        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
+          class="sf-line right"></span>
+        <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
+          class="sf-dia br"></span>
       </div>
-    </div>
-
-    <div class="contact-grid gs-reveal-up">
-      <div class="contact-info">
-        <h2 class="contact-title" style="margin-bottom: 40px; margin-top: 20px;">
-          LET'S TALK ABOUT YOUR<br>
-          <span class="rotating-wrapper">
-            <span class="rot-text">NEXT GROWTH PHASE</span>
-            <span class="rot-text">AUTOMATION GOALS</span>
-            <span class="rot-text">CLINIC EFFICIENCY</span>
-            <span class="rot-text">SALON BOOKINGS</span>
-            <span class="rot-text">SMART WORKFLOWS</span>
-          </span>
-        </h2>
-
-        <div class="contact-connect">
-          <span class="connect-label">HOW DO WE CONNECT?</span>
-          <ul class="connect-list">
-            <li><i class="fa-solid fa-play"></i> Unified Inbox Setup</li>
-            <li><i class="fa-solid fa-play"></i> AI Voice & Chatbots</li>
-            <li><i class="fa-solid fa-play"></i> Seamless CRM Sync</li>
-          </ul>
-        </div>
+      <div class="blog-hero-blur" aria-hidden="true"></div>
+      <div class="blog-hero-content gs-reveal-up">
+        <h1 class="blog-hero-title-group">
+          <span class="blog-hero-title left">OUR</span>
+          <span class="blog-hero-title right">BLOG</span>
+        </h1>
       </div>
+    </section>
 
-      <div class="contact-form-wrap">
-        <h3 class="form-title">START YOUR AUTOMATION JOURNEY</h3>
-        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST"><input type="hidden"
-            name="access_key" value="70e0e170-41ad-41fa-bdee-9e61176ebb43">
-          <div class="input-group">
-            <label>Name*</label>
-            <input type="text" name="name" placeholder="Enter your name" required>
+    <div class="blog-page-wrap">
+      <div id="dynamic-blog-filter" class="gs-reveal-up"></div>
+
+      <div class="blog-main-grid gs-reveal-up" id="blog-grid-container">
+        <a href="blog-holiday-autopilot-closure.html" class="b-card" data-publish="2026-12-10">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-holiday-autopilot-closure.png"
+              alt="Holiday Autopilot Closure">
           </div>
-          <div class="input-group">
-            <label>Email*</label>
-            <input type="email" name="email" placeholder="Enter your email" required>
+          <div class="b-meta">
+            <h3 class="b-title">HOLIDAY AUTOPILOT: KEEPING YOUR BUSINESS OPEN WHILE CLOSED</h3>
+            <span class="b-date">December 10, 2026</span>
           </div>
-          <div class="input-group">
-            <label>Message</label>
-            <textarea name="message" placeholder="Message" rows="4"></textarea>
-          </div>
-          <button type="submit" class="btn-main submit-btn">Send Message</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer-section dark-theme">
-    <div class="footer-watermark">innovAItion</div>
-
-    <div class="footer-column-stack">
-
-      <div class="fm-frame">
-        <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition" class="fm-footer-logo">
-        <p class="fm-tagline">
-          <strong>We help local businesses harness the power of AI</strong> to automate workflows, capture every lead,
-          and fill their calendars on autopilot.
-        </p>
-
-        <p class="fm-cta-label">BOOK A CALL AND LET’S SEE WHAT WE CAN DO.</p>
-        <a href="contact.html" class="cta-pill">
-          <span class="cta-pill-text">Book a discovery call</span>
-          <span class="cta-pill-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </span>
         </a>
 
-        <div class="fm-links-grid">
-          <div class="fm-links-col">
-            <span class="footer-label">MAIN LINKS</span>
-            <ul>
-              <li><a href="index.html">Home <i class="fa-solid fa-arrow-up-right fm-link-icon"></i></a></li>
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="services.html">Services</a></li>
-              <li><a href="contact.html">Contact Us</a></li>
-              <li><a href="blog.html">Blog</a></li>
-            </ul>
+        <a href="blog-2027-automation-blueprint.html" class="b-card" data-publish="2026-12-01">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-2027-automation-blueprint.png"
+              alt="2027 Automation Blueprint">
           </div>
-          <div class="fm-links-col">
-            <span class="footer-label">INDUSTRIES</span>
-            <ul>
-              <li><a href="industries.html">Overview</a></li>
-              <li><a href="industry-clinics.html">Clinics & MedSpas</a></li>
-              <li><a href="industry-salons.html">Salons & Barbers</a></li>
-              <li><a href="industry-services.html">Home Services</a></li>
-            </ul>
+          <div class="b-meta">
+            <h3 class="b-title">THE 2027 AUTOMATION BLUEPRINT: INFRASTRUCTURE FOR SCALE</h3>
+            <span class="b-date">December 01, 2026</span>
           </div>
-          <div class="fm-links-col">
-            <span class="footer-label">LEGAL</span>
-            <ul>
-              <li><a href="privacy-policy.html">Privacy Policy</a></li>
-              <li><a href="terms.html">Terms of Service</a></li>
-              <li><a href="cookie-policy.html">Cookie Policy</a></li>
-            </ul>
+        </a>
+
+        <a href="blog-black-friday-service-automation.html" class="b-card" data-publish="2026-11-15">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-black-friday-service-automation.png"
+              alt="Black Friday Service Automation">
           </div>
-        </div>
-      </div>
+          <div class="b-meta">
+            <h3 class="b-title">BLACK FRIDAY FOR SERVICE BUSINESSES: AUTOMATING HOLIDAY SALES</h3>
+            <span class="b-date">November 15, 2026</span>
+          </div>
+        </a>
 
-      <div class="fm-info-block">
-        <span class="footer-label">CONTACT</span>
-        <a href="tel:+18554612447" class="fm-info-line">(855) 461-2447</a>
-        <a href="mailto:growth@innovaition.ca" class="fm-info-line"
-          style="text-transform: uppercase;">GROWTH@INNOVAITION.CA</a>
-      </div>
+        <a href="blog-weather-volume-spikes.html" class="b-card" data-publish="2026-11-01">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-weather-volume-spikes.png" alt="Weather Volume Spikes">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE DEEP FREEZE BLUEPRINT: HANDLING WEATHER VOLUME SPIKES</h3>
+            <span class="b-date">November 01, 2026</span>
+          </div>
+        </a>
 
-      <div class="fm-info-block">
-        <span class="footer-label">ADDRESS</span>
-        <p class="fm-info-title">Innovaition Agency</p>
-        <p class="fm-info-text">Proudly based in Calgary, Alberta, Canada.<br>Serving businesses across North America.
-        </p>
-      </div>
+        <a href="blog-thanksgiving-autopilot.html" class="b-card" data-publish="2026-10-05">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-thanksgiving-autopilot.png" alt="Thanksgiving Autopilot">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THANKSGIVING AUTOPILOT: TAKING A REAL HOLIDAY</h3>
+            <span class="b-date">October 05, 2026</span>
+          </div>
+        </a>
 
-      <div class="fm-info-block">
-        <span class="footer-label">SOCIAL</span>
-        <div class="fm-socials">
-          <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/" target="_blank"
-            aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/innovaition_ai/" target="_blank" aria-label="Instagram"><i
-              class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" aria-label="TikTok"><i
-              class="fa-brands fa-tiktok"></i></a>
-          <a href="https://x.com/AI_InnovAItion" target="_blank" aria-label="X (Twitter)"><i
-              class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" aria-label="Pinterest"><i
-              class="fa-brands fa-pinterest"></i></a>
-          <a href="https://www.threads.com/@innovaition_ai?xmt=AQF0bJjYNcUroOSetEq2s9wvZsmsnwnPyalJeNqZ0_Mq1Gw"
-            target="_blank" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
-          <a href="https://www.google.com/search?sca_esv=b1a26de8ae204cfe&amp;rlz=1C1HKFL_enCA1196CA1196&amp;sxsrf=ANbL-n6HQkjr490y3WXaL_MoQVsXY2jKCQ%3A1777535752340&amp;q=innovAItion&amp;stick=H4sIAAAAAAAAAONgU1I1qLBIskhKSrI0s7RMSrQwSk6yMqgwNTQ3MjBNNDUzTbG0TDZPWcTKnZmXl1_m6FmSmZ8HAC8-xOE3AAAA&amp;mat=CVUVlP9gX_Ph&amp;ved=2ahUKEwje29_YjJWUAxXFETQIHW7hF48QrMcEegQIHBAC"
-            target="_blank" aria-label="Google"><i class="fa-brands fa-google"></i></a>
-        </div>
-      </div>
+        <a href="blog-stop-ghosting-leads.html" class="b-card" data-publish="2026-10-01">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-stop-ghosting-leads.png"
+              alt="Stop Ghosting Your Leads">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">STOP GHOSTING YOUR LEADS: THE SCARY TRUTH ABOUT SLOW RESPONSE TIMES</h3>
+            <span class="b-date">October 01, 2026</span>
+          </div>
+        </a>
 
+        <a href="blog-q4-launchpad.html" class="b-card" data-publish="2026-09-20">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-q4-launchpad.png"
+              alt="Q4 Launchpad">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE Q4 LAUNCHPAD: PREPARING FOR THE HOLIDAY RUSH</h3>
+            <span class="b-date">September 20, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-working-smarter-automation.html" class="b-card" data-publish="2026-09-03">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-working-smarter-automation.png"
+              alt="Working Smarter Automation">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">WORKING SMARTER: THE LABOUR DAY GUIDE TO AUTOMATION</h3>
+            <span class="b-date">September 03, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-software-stack-consolidation.html" class="b-card" data-publish="2026-08-14">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-software-stack-consolidation.png"
+              alt="Software Stack Consolidation">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE COST OF AN INEFFICIENT STACK: CLEANING UP BUSINESS SOFTWARE</h3>
+            <span class="b-date">August 14, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-pre-fall-scaling.html" class="b-card" data-publish="2026-08-04">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-pre-fall-scaling.png"
+              alt="Pre-Fall Scaling">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE PRE-FALL SCALE: PREPPING YOUR BUSINESS FOR SEPTEMBER DEMAND</h3>
+            <span class="b-date">August 04, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-local-seo-automation.html" class="b-card" data-publish="2026-07-07">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-local-seo-automation.png" alt="Local SEO Automation">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE LOCAL SEO FLYWHEEL: HOW REPUTATION AUTOMATION DOMINATES GOOGLE MAPS</h3>
+            <span class="b-date">July 07, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-q3-automation-audit.html" class="b-card" data-publish="2026-07-05">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-q3-automation-audit.png"
+              alt="Q3 Automation Audit">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE Q3 AUTOMATION AUDIT: PREPPING YOUR BUSINESS FOR THE FALL RUSH</h3>
+            <span class="b-date">July 05, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-calgary-event-scaling.html" class="b-card" data-publish="2026-07-02">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-calgary-event-scaling.png" alt="Calgary Event Scaling">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">SURVIVING THE STAMPEDE: HOW CALGARY BUSINESSES HANDLE THE 10-DAY RUSH</h3>
+            <span class="b-date">July 02, 2026</span>
+          </div>
+        </a>
+        <a href="blog-automation-roi-july.html" class="b-card" data-publish="2026-06-27">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-automation-roi-july.webp" alt="Mid-Year ROI Recap">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">MID-YEAR ROI RECAP</h3>
+            <span class="b-date">June 27, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-emergency-dispatch-automation.html" class="b-card" data-publish="2026-06-24">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-emergency-dispatch-automation.webp"
+              alt="Emergency Dispatch Automation">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">EMERGENCY DISPATCH AUTOMATION FOR CALGARY HVAC AND PLUMBING TEAMS</h3>
+            <span class="b-date">June 24, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-remote-business-management.html" class="b-card" data-publish="2026-06-23">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-remote-business-management.webp"
+              alt="Remote Business Management">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">BONNE SAINT-JEAN-BAPTISTE: REMOTE BUSINESS MANAGEMENT</h3>
+            <span class="b-date">June 23, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-community-innovation.html" class="b-card" data-publish="2026-06-19">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-community-innovation.webp" alt="Community Innovation">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">COMMUNITY INNOVATION: EMPOWERING INDIGENOUS BUSINESSES</h3>
+            <span class="b-date">June 19, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-collision-toronto-recap.html" class="b-card" data-publish="2026-06-18">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-collision-toronto-recap.webp"
+              alt="Collision Toronto Recap">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">COLLISION TORONTO RECAP</h3>
+            <span class="b-date">June 18, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-collision-predictive-analytics.html" class="b-card" data-publish="2026-06-17">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-collision-predictive-analytics.webp"
+              alt="Predictive Analytics">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">COLLISION DAY 2: PREDICTIVE ANALYTICS</h3>
+            <span class="b-date">June 17, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-collision-toronto-day-one.html" class="b-card" data-publish="2026-06-15">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-collision-toronto-day-one.webp"
+              alt="Collision Toronto Kickoff">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">COLLISION TORONTO KICKOFF</h3>
+            <span class="b-date">June 15, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-automate-ledger-syncing.html" class="b-card" data-publish="2026-06-15">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-automate-ledger-syncing.webp" alt="Ledger Syncing">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">ENDING "FRIDAY NIGHT MATH": AUTOMATED LEDGER SYNCING</h3>
+            <span class="b-date">June 15, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-centralized-communications.html" class="b-card" data-publish="2026-06-13">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-centralized-communications.webp"
+              alt="Centralized Business Communications">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">CENTRALIZED BUSINESS COMMUNICATIONS: MANAGE ALL CLIENT LEADS IN ONE PLACE</h3>
+            <span class="b-date">June 13, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-vancouver-expo-recap.html" class="b-card" data-publish="2026-06-05">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-vancouver-expo-recap.webp" alt="Vancouver Expo Takeaways">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">VANCOUVER EXPO TAKEAWAYS</h3>
+            <span class="b-date">June 05, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-automated-google-reviews.html" class="b-card" data-publish="2026-06-04">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-automated-google-reviews.webp" alt="5-Star Reviews">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE 5-STAR AUTOPILOT: AUTOMATING REVIEWS</h3>
+            <span class="b-date">June 04, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-vancouver-expo-day-one.html" class="b-card" data-publish="2026-06-03">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-vancouver-expo-day-one.webp" alt="Vancouver Expo Kickoff">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">VANCOUVER EXPO KICKOFF</h3>
+            <span class="b-date">June 03, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-hvac-dispatch-automation.html" class="b-card" data-publish="2026-05-29">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-hvac-dispatch-automation.webp" alt="HVAC Dispatch">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">SURVIVING THE SUMMER RUSH: AI DISPATCHING</h3>
+            <span class="b-date">May 29, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-unified-inbox-strategy.html" class="b-card" data-publish="2026-05-18">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-unified-inbox-strategy.webp" alt="Unified Inbox">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE APP-HOPPING EPIDEMIC: UNIFY YOUR INBOX</h3>
+            <span class="b-date">May 18, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-secure-healthcare-ai.html" class="b-card" data-publish="2026-05-11">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-secure-healthcare-ai.webp" alt="HIPAA-Compliant AI">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">PRIVACY BY DESIGN: HIPAA-COMPLIANT AI</h3>
+            <span class="b-date">May 11, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-autonomous-front-desk.html" class="b-card" data-publish="2026-04-26">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-autonomous-front-desk.webp" alt="Autonomous Front Desk">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE AUTONOMOUS FRONT DESK</h3>
+            <span class="b-date">April 26, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-true-cost-missed-call.html" class="b-card" data-publish="2026-04-25">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-true-cost-missed-call.webp" alt="Missed Call Cost">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">THE TRUE COST OF A MISSED CALL</h3>
+            <span class="b-date">April 25, 2026</span>
+          </div>
+        </a>
+
+        <a href="blog-clinic-ai-receptionist.html" class="b-card" data-publish="2025-11-17">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-clinic-ai-receptionist.webp" alt="AI Receptionist">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">SUPERCHARGING YOUR FRONT DESK: WHY CLINICS ARE ADDING AI RECEPTIONISTS</h3>
+            <span class="b-date">November 17, 2025</span>
+          </div>
+        </a>
+
+        <a href="blog-missed-call-roi.html" class="b-card" data-publish="2025-11-14">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-missed-call-roi.webp"
+              alt="Mobile Phone Notifications">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">STOP LOSING CLIENTS TO VOICEMAIL: THE TRUE ROI OF MISSED CALL TEXT-BACKS</h3>
+            <span class="b-date">November 14, 2025</span>
+          </div>
+        </a>
+
+        <a href="blog-home-services-quotes.html" class="b-card" data-publish="2025-11-08">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async"
+              src="images/Blog page hero section images/blog-home-services-quotes.webp" alt="Field Service Tech">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">WHY HOME SERVICE BUSINESSES ARE AUTOMATING THEIR DISPATCH AND QUOTING</h3>
+            <span class="b-date">November 08, 2025</span>
+          </div>
+        </a>
+
+        <a href="blog-hipaa-compliance.html" class="b-card" data-publish="2025-10-29">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-hipaa-compliance.webp"
+              alt="Data Security">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">HIPAA-COMPLIANT AUTOMATION: SECURING PATIENT DATA WHILE SCALING YOUR CLINIC</h3>
+            <span class="b-date">October 29, 2025</span>
+          </div>
+        </a>
+
+        <a href="blog-quickbooks-sync.html" class="b-card" data-publish="2025-10-22">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-quickbooks-sync.webp"
+              alt="Accounting Charts">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">END OF DAY NIGHTMARES: AUTOMATING YOUR POS TO QUICKBOOKS PAYROLL SYNC</h3>
+            <span class="b-date">October 22, 2025</span>
+          </div>
+        </a>
+
+        <a href="blog-salon-retention.html" class="b-card" data-publish="2025-10-15">
+          <div class="b-img-wrap">
+            <img loading="lazy" decoding="async" src="images/Blog page hero section images/blog-salon-retention.webp"
+              alt="Salon Treatment">
+          </div>
+          <div class="b-meta">
+            <h3 class="b-title">VIP RETENTION: HOW TO PUT YOUR SALON'S REBOOKING CAMPAIGNS ON AUTOPILOT</h3>
+            <span class="b-date">October 15, 2025</span>
+          </div>
+        </a>
+      </div>
     </div>
+
+    <section class="contact-section dark-theme section-framed" id="contact">
+      <div class="section-frame light-lines" aria-hidden="true">
+        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
+          class="sf-line right"></span>
+        <span class="sf-dia tl"></span><span class="sf-dia tr"></span>
+        <span class="sf-dia bl"></span><span class="sf-dia br"></span>
+      </div>
+
+      <canvas id="paper-shader-canvas"></canvas>
+      <img loading="lazy" decoding="async" src="images/new images/Abstract Light Figure.webp" alt=""
+        class="canvas-mobile-bg" aria-hidden="true" width="768" height="1024">
+
+      <div class="contact-divider-wrap">
+        <div class="horizontal-divider light-lines divider-flex">
+          <div class="line-seg"></div>
+          <div class="badge">WE'RE HERE TO HELP</div>
+          <div class="line-seg"></div>
+          <div class="diamond left"></div>
+          <div class="diamond right"></div>
+        </div>
+      </div>
+
+      <div class="contact-grid gs-reveal-up">
+        <div class="contact-info">
+          <h2 class="contact-title">
+            LET'S TALK ABOUT YOUR<br>
+            <span class="rotating-wrapper">
+              <span class="rot-text">NEXT GROWTH PHASE</span>
+              <span class="rot-text">AUTOMATION GOALS</span>
+              <span class="rot-text">CLINIC EFFICIENCY</span>
+              <span class="rot-text">SALON BOOKINGS</span>
+              <span class="rot-text">SMART WORKFLOWS</span>
+            </span>
+          </h2>
+
+          <div class="contact-connect">
+            <span class="connect-label">HOW DO WE CONNECT?</span>
+            <ul class="connect-list">
+              <li><svg class="icon" style="font-size: 0.7rem;" aria-hidden="true">
+                  <use href="#i-play" />
+                </svg> Unified Inbox Setup</li>
+              <li><svg class="icon" style="font-size: 0.7rem;" aria-hidden="true">
+                  <use href="#i-play" />
+                </svg> AI Voice &amp; Chatbots</li>
+              <li><svg class="icon" style="font-size: 0.7rem;" aria-hidden="true">
+                  <use href="#i-play" />
+                </svg> Seamless CRM Sync</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3 class="form-title">START YOUR AUTOMATION JOURNEY</h3>
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="70e0e170-41ad-41fa-bdee-9e61176ebb43">
+            <div class="input-group">
+              <label for="blog-name">Name*</label>
+              <input id="blog-name" type="text" name="name" placeholder="Enter your name" autocomplete="name" required>
+            </div>
+            <div class="input-group">
+              <label for="blog-email">Email*</label>
+              <input id="blog-email" type="email" name="email" placeholder="Enter your email" autocomplete="email"
+                required>
+            </div>
+            <div class="input-group">
+              <label for="blog-message">Message</label>
+              <textarea id="blog-message" name="message" placeholder="Message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn-main submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-section dark-theme">
+    <div class="footer-watermark" aria-hidden="true">innovAItion</div>
 
     <div class="footer-framed-box gs-reveal-up">
       <div class="footer-top">
-
         <div class="footer-col brand-col">
-          <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition" class="fm-footer-logo">
+          <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition"
+            class="fm-footer-logo" width="160" height="40">
           <p style="font-size: 1.1rem; color: #888; line-height: 1.5;"><strong
               style="color: #fff; font-weight: 600;">End-to-end AI automation for local
               businesses.</strong> Built to eliminate admin work and fill your calendar.</p>
@@ -718,12 +724,10 @@
               style="font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 15px;">
               Ready to transform your operations?</p>
             <a href="contact.html" class="cta-pill">
-              <span class="cta-pill-text">Book a Free Demo</span>
+              <span class="cta-pill-text">Book a Discovery Call</span>
               <span class="cta-pill-icon" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
+                <svg class="icon icon-stroke" width="16" height="16">
+                  <use href="#i-arrow-ur" />
                 </svg>
               </span>
             </a>
@@ -736,7 +740,7 @@
             <li><a href="about.html">About Us</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="industries.html">Industries</a></li>
-            <li><a href="blog.html">Insights & Blog</a></li>
+            <li><a href="blog.html">Insights &amp; Blog</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
@@ -744,8 +748,8 @@
         <div class="footer-col links-col">
           <span class="footer-label">INDUSTRIES</span>
           <ul class="footer-links">
-            <li><a href="industry-clinics.html">Clinics & MedSpas</a></li>
-            <li><a href="industry-salons.html">Salons & Barbers</a></li>
+            <li><a href="industry-clinics.html">Clinics &amp; MedSpas</a></li>
+            <li><a href="industry-salons.html">Salons &amp; Barbers</a></li>
             <li><a href="industry-services.html">Home Services</a></li>
           </ul>
         </div>
@@ -763,7 +767,9 @@
       <div class="footer-bottom">
         <div class="footer-bot-col">
           <span class="footer-label">CONTACT</span>
-          <p style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 5px;">(855) 461-2447</p>
+          <p style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 5px;">
+            <a href="tel:+18554612447" style="color: inherit; text-decoration: none;">(855) 461-2447</a>
+          </p>
           <a href="mailto:growth@innovaition.ca"
             style="font-size: 1.3rem; font-weight: 700; color: #fff; text-transform: uppercase;">GROWTH@INNOVAITION.CA</a>
         </div>
@@ -778,66 +784,75 @@
           <span class="footer-label">SOCIAL</span>
           <div class="footer-socials">
             <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/" target="_blank"
-              aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" aria-label="Instagram"><i
-                class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" aria-label="TikTok"><i
-                class="fa-brands fa-tiktok"></i></a>
-            <a href="https://x.com/AI_InnovAItion" target="_blank" aria-label="X (Twitter)"><i
-                class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" aria-label="Pinterest"><i
-                class="fa-brands fa-pinterest"></i></a>
-            <a href="https://www.threads.com/@innovaition_ai?xmt=AQF0bJjYNcUroOSetEq2s9wvZsmsnwnPyalJeNqZ0_Mq1Gw"
-              target="_blank" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
-            <a href="https://www.google.com/search?sca_esv=b1a26de8ae204cfe&amp;rlz=1C1HKFL_enCA1196CA1196&amp;sxsrf=ANbL-n6HQkjr490y3WXaL_MoQVsXY2jKCQ%3A1777535752340&amp;q=innovAItion&amp;stick=H4sIAAAAAAAAAONgU1I1qLBIskhKSrI0s7RMSrQwSk6yMqgwNTQ3MjBNNDUzTbG0TDZPWcTKnZmXl1_m6FmSmZ8HAC8-xOE3AAAA&amp;mat=CVUVlP9gX_Ph&amp;ved=2ahUKEwje29_YjJWUAxXFETQIHW7hF48QrMcEegQIHBAC"
-              target="_blank" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+              rel="noopener noreferrer" aria-label="Facebook"><svg class="icon">
+                <use href="#i-fb" />
+              </svg></a>
+            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram"><svg class="icon">
+                <use href="#i-ig" />
+              </svg></a>
+            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+              aria-label="TikTok"><svg class="icon">
+                <use href="#i-tt" />
+              </svg></a>
+            <a href="https://x.com/AI_InnovAItion" target="_blank" rel="noopener noreferrer"
+              aria-label="X (Twitter)"><svg class="icon">
+                <use href="#i-x" />
+              </svg></a>
+            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest"><svg class="icon">
+                <use href="#i-pin" />
+              </svg></a>
+            <a href="https://www.threads.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+              aria-label="Threads"><svg class="icon">
+                <use href="#i-threads" />
+              </svg></a>
+            <a href="https://www.google.com/search?q=innovAItion+Calgary" target="_blank" rel="noopener noreferrer"
+              aria-label="Google Business Profile"><svg class="icon">
+                <use href="#i-google" />
+              </svg></a>
           </div>
         </div>
 
         <div class="footer-bot-col">
           <span class="footer-label">LEGAL</span>
-          <p style="font-size: 0.85rem; color: #888; line-height: 1.6;">© 2026 INNOVAITION.<br>All rights
-            reserved.</p>
+          <p style="font-size: 0.85rem; color: #888; line-height: 1.6;">© 2026 INNOVAITION.<br>All rights reserved.</p>
         </div>
       </div>
     </div>
   </footer>
 
+  <!-- Deferred Script Chain (Three.js kept for #paper-shader-canvas in main.js) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="js/main.js"></script>
 
+  <!-- Date-Gated Scheduled Publishing + Dynamic Year Filter -->
   <script>
     (function () {
-      document.addEventListener("DOMContentLoaded", () => {
-        // 1. Set current date for evaluation
+      document.addEventListener('DOMContentLoaded', () => {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
         const grid = document.getElementById('blog-grid-container');
         const filterContainer = document.getElementById('dynamic-blog-filter');
+        if (!grid) return;
 
-        // Grab all blog cards
         const allCards = Array.from(grid.querySelectorAll('.b-card[data-publish]'));
         const publishedCards = [];
 
-        // 2. Hide future posts securely by adding the .hidden-post class
-        allCards.forEach(card => {
-          const dateStr = card.dataset.publish; // "2026-06-27"
-          // Bulletproof cross-browser date parsing (solves the mobile Safari bug)
-          const [year, month, day] = dateStr.split('-');
+        allCards.forEach((card) => {
+          const [year, month, day] = card.dataset.publish.split('-');
           const pub = new Date(year, month - 1, day);
 
           if (pub > today) {
             card.classList.add('hidden-post');
-            // Force hide directly via JS as an absolute fallback against mobile CSS overrides
-            card.style.setProperty('display', 'none', 'important');
           } else {
             publishedCards.push({ element: card, dateObj: pub, yearStr: year });
           }
         });
 
-        // 3. Feature the newest post (only out of the published ones)
         if (publishedCards.length > 0) {
           const firstCard = publishedCards[0].element;
           firstCard.classList.add('featured');
@@ -850,24 +865,22 @@
           }
         }
 
-        // 4. Generate filter buttons dynamically based on available PUBLISHED years
-        // Extract unique years and sort them descending (e.g., 2026, 2025)
-        const uniqueYears = [...new Set(publishedCards.map(v => v.yearStr))].sort((a, b) => b - a);
+        const uniqueYears = [...new Set(publishedCards.map((v) => v.yearStr))].sort((a, b) => b - a);
 
         if (uniqueYears.length > 0 && filterContainer) {
           const filterWrap = document.createElement('div');
           filterWrap.className = 'blog-filter-wrap';
 
-          // "All Posts" Button
           const allBtn = document.createElement('button');
+          allBtn.type = 'button';
           allBtn.className = 'filter-btn active';
           allBtn.textContent = 'All Posts';
           allBtn.dataset.filter = 'all';
           filterWrap.appendChild(allBtn);
 
-          // Year Buttons
-          uniqueYears.forEach(yearLabel => {
+          uniqueYears.forEach((yearLabel) => {
             const btn = document.createElement('button');
+            btn.type = 'button';
             btn.className = 'filter-btn';
             btn.textContent = yearLabel;
             btn.dataset.filter = yearLabel;
@@ -876,44 +889,35 @@
 
           filterContainer.appendChild(filterWrap);
 
-          // 5. Add filtering logic to the buttons
           filterWrap.addEventListener('click', (e) => {
-            if (e.target.classList.contains('filter-btn')) {
-              // Toggle active state on buttons
-              filterWrap.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-              e.target.classList.add('active');
+            if (!e.target.classList.contains('filter-btn')) return;
+            filterWrap.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+            e.target.classList.add('active');
 
-              const selectedFilter = e.target.dataset.filter;
-
-              // Hide/Show logic ONLY on published cards
-              publishedCards.forEach(v => {
-                if (selectedFilter === 'all' || selectedFilter === v.yearStr) {
-                  v.element.classList.remove('hidden-post');
-                  // Remove the inline block so it defaults back to your stylesheet rules
-                  v.element.style.display = '';
-                } else {
-                  v.element.classList.add('hidden-post');
-                  v.element.style.setProperty('display', 'none', 'important');
-                }
-              });
-
-              // If using GSAP ScrollTrigger, this forces a recalculation to fix spacing
-              if (window.ScrollTrigger) {
-                setTimeout(() => ScrollTrigger.refresh(), 100);
+            const selectedFilter = e.target.dataset.filter;
+            publishedCards.forEach((v) => {
+              if (selectedFilter === 'all' || selectedFilter === v.yearStr) {
+                v.element.classList.remove('hidden-post');
+              } else {
+                v.element.classList.add('hidden-post');
               }
+            });
+
+            if (window.ScrollTrigger) {
+              setTimeout(() => ScrollTrigger.refresh(), 100);
             }
           });
         }
       });
     })();
   </script>
-  <!-- LeadConnector chat widget -->
+
   <!-- Deferred LeadConnector chat widget -->
   <script>
     (function () {
       function loadChat() {
         if (document.getElementById('leadconnector-widget')) return;
-        var s = document.createElement('script');
+        const s = document.createElement('script');
         s.id = 'leadconnector-widget';
         s.src = 'https://widgets.leadconnectorhq.com/loader.js';
         s.setAttribute('data-resources-url', 'https://widgets.leadconnectorhq.com/chat-widget/loader.js');
