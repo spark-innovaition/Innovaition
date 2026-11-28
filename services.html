@@ -2,84 +2,174 @@
 <html lang="en">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DFBP0KV1TM"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DFBP0KV1TM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-DFBP0KV1TM');
+  </script>
 
-      gtag('config', 'G-DFBP0KV1TM');
-    </script>
   <meta charset="UTF-8">
-  <meta name="p:domain_verify" content="30fd42789d47180ed36a83ac09399087" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="p:domain_verify" content="30fd42789d47180ed36a83ac09399087">
+
+  <title>Services — Innovaition Local Business Automation</title>
+  <meta name="description"
+    content="Explore Innovaition's AI voice receptionists, missed-call text-back, unified inbox, review generation, and POS-to-QuickBooks sync for local businesses.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Services — Innovaition Local Business Automation">
+  <meta property="og:description"
+    content="24/7 AI voice & chat receptionists, missed-call text-backs, unified inbox, and QuickBooks payroll sync layered onto your existing software.">
+  <meta property="og:image" content="images/svc-ai-receptionist.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/webp" href="images/favicon.webp">
   <link rel="apple-touch-icon" href="images/favicon.webp">
-  <title>Services - Innovaition Local Business Automation</title>
+
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/space-grotesk.css">
-  <link rel="stylesheet" href="fonts/fa/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
 
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <!-- Modular Stylesheets: Shared Base + Services Page -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/services.css">
 </head>
 
 <body class="services-page dark-theme">
+  <!-- Inline SVG Sprite (replaces render-blocking Font Awesome library) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+    <symbol id="i-bars" viewBox="0 0 24 24">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24">
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7 7 17 7 17 17" />
+    </symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24">
+      <line x1="5" y1="12" x2="19" y2="12" />
+      <polyline points="12 5 19 12 12 19" />
+    </symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24">
+      <polyline points="9 18 15 12 9 6" />
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="2" y1="12" x2="22" y2="12" />
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24">
+      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+      <path
+        d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <polygon
+        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24">
+      <path
+        d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+    </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24">
+      <path
+        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+    </symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24">
+      <path
+        d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path
+        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path
+        d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+    </symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24">
+      <path
+        d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z" />
+    </symbol>
+    <symbol id="i-google" viewBox="0 0 24 24">
+      <path
+        d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+    </symbol>
+  </svg>
 
-  <div class="global-grid">
+  <div class="global-grid" aria-hidden="true">
     <div class="grid-line left"></div>
     <div class="grid-line right"></div>
   </div>
 
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary">
     <div class="nav-left">
-      <button class="menu-btn mobile-menu-btn">
-        <i class="fa-solid fa-bars"></i> <span>MENU</span>
+      <button class="menu-btn mobile-menu-btn" type="button" aria-expanded="false" aria-label="Open navigation menu">
+        <svg class="icon icon-stroke" aria-hidden="true">
+          <use href="#i-bars" />
+        </svg> <span>MENU</span>
       </button>
     </div>
 
     <div class="nav-center">
       <a href="index.html" class="logo">
-        <img src="images/logo for dark sections.webp" alt="Innovaition" class="logo-img">
+        <img src="images/logo for dark sections.webp" alt="Innovaition" class="logo-img" width="160" height="40">
       </a>
     </div>
+
     <div class="nav-right">
       <div class="nav-avatar"></div>
       <a href="contact.html" class="cta-pill cta-pill-sm">
         <span class="cta-pill-text">Book a call</span>
         <span class="cta-pill-icon" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7" />
-            <polyline points="7 7 17 7 17 17" />
+          <svg class="icon icon-stroke" width="12" height="12">
+            <use href="#i-arrow-ur" />
           </svg>
         </span>
       </a>
     </div>
   </nav>
 
-  <div class="menu-overlay">
+  <div class="menu-overlay" aria-hidden="true">
     <div class="menu-grid">
       <div class="menu-col-left">
         <ul class="menu-nav-list">
-          <li class="menu-nav-item"><a href="index.html">HOME <i class="fa-solid fa-arrow-up-right"></i></a></li>
-          <li class="menu-nav-item"><a href="about.html">ABOUT US <i class="fa-solid fa-arrow-up-right"></i></a></li>
-          <li class="menu-nav-item"><a href="services.html">SERVICES <i class="fa-solid fa-arrow-up-right"></i></a></li>
-          <li class="menu-nav-item"><a href="industries.html">INDUSTRIES <i class="fa-solid fa-arrow-up-right"></i></a>
-          </li>
-          <li class="menu-nav-item"><a href="blog.html">BLOG <i class="fa-solid fa-arrow-up-right"></i></a></li>
-          <li class="menu-nav-item"><a href="contact.html">CONTACT US <i class="fa-solid fa-arrow-up-right"></i></a>
-          </li>
+          <li class="menu-nav-item"><a href="index.html">HOME <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="about.html">ABOUT US <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="services.html">SERVICES <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="industries.html">INDUSTRIES <svg class="icon icon-stroke"
+                aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="blog.html">BLOG <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
+          <li class="menu-nav-item"><a href="contact.html">CONTACT US <svg class="icon icon-stroke" aria-hidden="true">
+                <use href="#i-arrow-ur" />
+              </svg></a></li>
         </ul>
       </div>
       <div class="menu-col-right">
         <div class="menu-info-top">
           <h3 class="menu-vision-text">Discover the vision and<br>values driving Innovaition<br>forward</h3>
           <div class="menu-globe-widget">
-            <i class="fa-solid fa-globe"></i>
-            <span class="coords">62.328° N - 15.845° E</span>
+            <svg class="icon icon-stroke" aria-hidden="true">
+              <use href="#i-globe" />
+            </svg>
+            <span class="coords">50.876° N, 114.009° W</span>
           </div>
         </div>
         <div class="menu-info-bottom">
@@ -91,718 +181,633 @@
             </div>
             <div class="contact-block">
               <span class="meta-label">CONTACT ON</span>
-              <p>(855) 461-2447</p>
+              <p><a href="tel:+18554612447">(855) 461-2447</a></p>
               <a href="mailto:growth@innovaition.ca" class="menu-email">GROWTH@INNOVAITION.CA</a>
             </div>
           </div>
           <div class="menu-social-row">
             <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/" target="_blank"
-              aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" aria-label="Instagram"><i
-                class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" aria-label="TikTok"><i
-                class="fa-brands fa-tiktok"></i></a>
-            <a href="https://x.com/AI_InnovAItion" target="_blank" aria-label="X (Twitter)"><i
-                class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" aria-label="Pinterest"><i
-                class="fa-brands fa-pinterest"></i></a>
-            <a href="https://www.threads.com/@innovaition_ai?xmt=AQF0bJjYNcUroOSetEq2s9wvZsmsnwnPyalJeNqZ0_Mq1Gw"
-              target="_blank" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
-            <a href="https://www.google.com/search?sca_esv=b1a26de8ae204cfe&amp;rlz=1C1HKFL_enCA1196CA1196&amp;sxsrf=ANbL-n6HQkjr490y3WXaL_MoQVsXY2jKCQ%3A1777535752340&amp;q=innovAItion&amp;stick=H4sIAAAAAAAAAONgU1I1qLBIskhKSrI0s7RMSrQwSk6yMqgwNTQ3MjBNNDUzTbG0TDZPWcTKnZmXl1_m6FmSmZ8HAC8-xOE3AAAA&amp;mat=CVUVlP9gX_Ph&amp;ved=2ahUKEwje29_YjJWUAxXFETQIHW7hF48QrMcEegQIHBAC"
-              target="_blank" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+              rel="noopener noreferrer" aria-label="Facebook"><svg class="icon">
+                <use href="#i-fb" />
+              </svg></a>
+            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram"><svg class="icon">
+                <use href="#i-ig" />
+              </svg></a>
+            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+              aria-label="TikTok"><svg class="icon">
+                <use href="#i-tt" />
+              </svg></a>
+            <a href="https://x.com/AI_InnovAItion" target="_blank" rel="noopener noreferrer"
+              aria-label="X (Twitter)"><svg class="icon">
+                <use href="#i-x" />
+              </svg></a>
+            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest"><svg class="icon">
+                <use href="#i-pin" />
+              </svg></a>
+            <a href="https://www.threads.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+              aria-label="Threads"><svg class="icon">
+                <use href="#i-threads" />
+              </svg></a>
+            <a href="https://www.google.com/search?q=innovAItion+Calgary" target="_blank" rel="noopener noreferrer"
+              aria-label="Google Business Profile"><svg class="icon">
+                <use href="#i-google" />
+              </svg></a>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="services-pin-wrapper">
-    <section class="services-hero-sec dark-theme section-framed">
-      <div class="section-frame light-lines">
+  <main>
+    <div id="services-pin-wrapper">
+      <section class="services-hero-sec dark-theme section-framed">
+        <div class="section-frame light-lines" aria-hidden="true">
+          <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
+            class="sf-line right"></span>
+          <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
+            class="sf-dia br"></span>
+        </div>
+
+        <canvas id="hero-canvas"></canvas>
+        <img decoding="async" src="images/new images/Ethereal Light Streaks.webp" alt="" class="canvas-mobile-bg"
+          aria-hidden="true" width="768" height="1024">
+        <div class="svc-hero-vignette"></div>
+
+        <div class="svc-side-menu gs-reveal-up" aria-hidden="true">
+          <div class="menu-icon">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="vertical-text">SERVICES</div>
+        </div>
+
+        <div class="svc-scroll-progress gs-reveal-up" aria-hidden="true">
+          <div class="scroll-text">SCROLL</div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+          <div class="section-counter">
+            <span class="section-counter-current">01</span> / 03
+          </div>
+        </div>
+
+        <div class="svc-content-wrapper">
+          <div class="content-section phase-0">
+            <h1 class="hero-title">AI RECEPTIONISTS</h1>
+            <div class="hero-subtitle">
+              <p>Deploying 24/7 Voice &amp; Chat agents</p>
+              <p>that answer calls and book appointments.</p>
+            </div>
+          </div>
+          <div class="content-section phase-1">
+            <h2 class="hero-title">LEAD RESCUE</h2>
+            <div class="hero-subtitle">
+              <p>Missed call text-backs and unified inboxes</p>
+              <p>so you never lose a client to voicemail.</p>
+            </div>
+          </div>
+          <div class="content-section phase-2">
+            <h2 class="hero-title">LEDGER SYNC</h2>
+            <div class="hero-subtitle">
+              <p>Automating commission math and pushing</p>
+              <p>POS sales directly to QuickBooks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="bento-section light-theme section-framed" id="core-services">
+      <div class="section-frame" aria-hidden="true">
+        <span class="sf-line left"></span><span class="sf-line right"></span>
+      </div>
+
+      <div class="section-divider-wrap">
+        <div class="horizontal-divider dark-lines divider-flex">
+          <div class="line-seg"></div>
+          <div class="badge" style="background-color: #f9f9f9;">OUR CORE SERVICES</div>
+          <div class="line-seg"></div>
+          <div class="diamond left"></div>
+          <div class="diamond right"></div>
+        </div>
+      </div>
+
+      <div class="bento-header gs-reveal-up">
+        <h2 class="section-title text-center">WHAT WE ACTUALLY BUILD<br>FOR YOUR BUSINESS</h2>
+      </div>
+
+      <div class="bento-grid gs-reveal-up">
+        <div class="bento-card dark-card bento-col-left">
+          <div class="bento-content">
+            <h3>1. AI VOICE &amp; CHAT RECEPTIONISTS</h3>
+            <p style="color: #aaa;">We build custom AI agents that answer your phones on the first ring, 24/7. They
+              screen out spam, answer specific FAQs, and book appointments directly into your calendar.</p>
+            <ul class="bento-list">
+              <li><svg class="icon icon-stroke arrow-icon" style="color: #22c55e;" aria-hidden="true">
+                  <use href="#i-chev-r" />
+                </svg> Voice AI for inbound calls</li>
+              <li><svg class="icon icon-stroke arrow-icon" style="color: #22c55e;" aria-hidden="true">
+                  <use href="#i-chev-r" />
+                </svg> Web chat booking widgets</li>
+              <li><svg class="icon icon-stroke arrow-icon" style="color: #22c55e;" aria-hidden="true">
+                  <use href="#i-chev-r" />
+                </svg> Automated lead qualification</li>
+            </ul>
+          </div>
+          <div class="bento-footer-text">NEVER MISS A CALL</div>
+        </div>
+
+        <div class="bento-card light-card bento-col-wide-top">
+          <div class="bento-content" style="max-width: 600px;">
+            <h3>2. MISSED CALL TEXT-BACK</h3>
+            <p style="color: #555;">Never lose a lead to a competitor because you were busy with a client. If a call
+              goes to voicemail, our system instantly texts the caller back within 5 seconds to capture the lead and
+              start the booking process.</p>
+          </div>
+        </div>
+
+        <div class="bento-card dark-card bento-col-right-top">
+          <div class="bento-content">
+            <h3>6. 24/7 DEDICATED SUPPORT</h3>
+            <p style="color: #aaa;">You aren't just buying software; you are partnering with an engineering team. We
+              monitor your automations around the clock to ensure zero downtime.</p>
+          </div>
+        </div>
+
+        <div class="bento-split-col">
+          <div class="bento-card dark-card bento-mini center-text">
+            <svg class="icon icon-stroke" style="font-size: 2.5rem; color: #fff; margin-bottom: 16px;"
+              aria-hidden="true">
+              <use href="#i-inbox" />
+            </svg>
+            <h3 style="font-size: 1.1rem; margin: 0;">3. UNIFIED<br>INBOX</h3>
+            <p
+              style="font-size: 0.75rem; margin-top: 8px; color: #888; text-transform: uppercase; letter-spacing: 0.05em;">
+              IG, FB, SMS in one app</p>
+          </div>
+          <div class="bento-card dark-card bento-mini center-text">
+            <svg class="icon" style="font-size: 2.5rem; color: #fff; margin-bottom: 16px;" aria-hidden="true">
+              <use href="#i-star" />
+            </svg>
+            <h3 style="font-size: 1.1rem; margin: 0;">4. REVIEW<br>ENGINE</h3>
+            <p
+              style="font-size: 0.75rem; margin-top: 8px; color: #888; text-transform: uppercase; letter-spacing: 0.05em;">
+              Auto Google Requests</p>
+          </div>
+        </div>
+
+        <div class="bento-card dark-card bento-col-right-bot">
+          <div class="bento-content">
+            <h3>5. POS &amp; PAYROLL SYNC</h3>
+            <p style="color: #aaa;">We connect your scheduling app directly to QuickBooks. Our system calculates
+              practitioner commissions and pushes clean journal entries automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities-sec light-theme section-framed">
+      <div class="section-frame" aria-hidden="true">
+        <span class="sf-line bottom"></span><span class="sf-line left"></span><span class="sf-line right"></span>
+        <span class="sf-dia bl"></span><span class="sf-dia br"></span>
+      </div>
+
+      <div class="section-divider-wrap">
+        <div class="horizontal-divider dark-lines divider-flex">
+          <div class="line-seg"></div>
+          <div class="badge" style="background-color: #ffffff;">INTEGRATIONS</div>
+          <div class="line-seg"></div>
+          <div class="diamond left"></div>
+          <div class="diamond right"></div>
+        </div>
+      </div>
+
+      <div class="cap-header gs-reveal-up">
+        <h2 class="section-title text-center">SOFTWARE WE SYNC WITH</h2>
+        <p>We build secure API bridges into the tools you already use, creating a seamless flow of data from lead
+          capture to final invoice.</p>
+      </div>
+
+      <div class="cap-grid gs-reveal-up">
+        <div class="cap-item">
+          <span class="cap-number">FRONT DESK</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">AI RECEPTION</div>
+            <p class="cap-subtext">Human-like voice agents that answer missed calls and book clients instantly.</p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">SCHEDULING</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">SMART CALENDAR</div>
+            <p class="cap-subtext">Fill empty slots, handle rescheduling, and eliminate no-shows automatically.</p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">COMMS</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">UNIFIED INBOX</div>
+            <p class="cap-subtext">Bring SMS, email, voice calls, and social DMs into one single operational dashboard.
+            </p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">MARKETING</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">SOCIAL CONVERSION</div>
+            <p class="cap-subtext">Turn casual Instagram and Facebook commenters directly into paying customers.</p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">INTAKE</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">CLIENT ONBOARDING</div>
+            <p class="cap-subtext">Streamline digital forms, waivers, and records securely into your database.</p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">BILLING</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">AUTO-INVOICING</div>
+            <p class="cap-subtext">Generate, send, and track payments without manual end-of-day data entry.</p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">RETENTION</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">REVIEW GENERATION</div>
+            <p class="cap-subtext">Automatically follow up with happy clients to build your 5-star online reputation.
+            </p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">NURTURE</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">DB REACTIVATION</div>
+            <p class="cap-subtext">Wake up cold leads and past clients with targeted, conversational SMS campaigns.</p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">WEB</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">SITE CONCIERGE</div>
+            <p class="cap-subtext">Transform your static website into an interactive, high-converting booking engine.
+            </p>
+          </div>
+        </div>
+
+        <div class="cap-item">
+          <span class="cap-number">BACKEND</span>
+          <div class="cap-content-wrap">
+            <div class="cap-logo">CUSTOM LOGIC</div>
+            <p class="cap-subtext">Deploy intelligent background rules that run your business administration while you
+              sleep.</p>
+          </div>
+        </div>
+
+        <a href="contact.html" class="cap-item join-us-card dark-theme">
+          <span class="logo-small">Innovaition</span>
+          <h4>BUILD YOUR CUSTOM AUTOMATION ECOSYSTEM</h4>
+          <div class="join-btn">Let's Get Started <svg class="icon icon-stroke" aria-hidden="true">
+              <use href="#i-arrow-r" />
+            </svg></div>
+          <div class="rating"><svg class="icon icon-stroke" style="color: #22c55e;" aria-hidden="true">
+              <use href="#i-shield" />
+            </svg> <span>100% Secure &amp; Private</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="split-pin-wrapper" class="dark-theme section-framed">
+      <div class="section-frame light-lines" aria-hidden="true">
         <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
           class="sf-line right"></span>
         <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
           class="sf-dia br"></span>
       </div>
 
-      <canvas id="hero-canvas"></canvas>
-      <img loading="lazy" decoding="async" src="images/new images/Ethereal Light Streaks.webp" alt="" class="canvas-mobile-bg" aria-hidden="true">
-      <div class="svc-hero-vignette"></div>
-
-      <div class="svc-side-menu gs-reveal-up">
-        <div class="menu-icon">
-          <span></span><span></span><span></span>
-        </div>
-        <div class="vertical-text">SERVICES</div>
+      <div class="horizontal-divider light-lines divider-flex">
+        <div class="line-seg"></div>
+        <div class="badge">HOW IT WORKS</div>
+        <div class="line-seg"></div>
       </div>
 
-      <div class="svc-scroll-progress gs-reveal-up">
-        <div class="scroll-text">SCROLL</div>
-        <div class="progress-track">
-          <div class="progress-fill"></div>
+      <div class="split-scroll-container">
+        <div class="split-left">
+          <div class="split-text-item">
+            <span class="num">01 / AI VOICE AGENTS</span>
+            <h2>24/7 INBOUND<br>RECEPTIONIST</h2>
+            <p>We deploy custom-trained AI voice assistants that answer your business phone on the first ring, screen
+              out spam, answer pricing questions, and book appointments directly onto your calendar.</p>
+          </div>
+          <div class="split-text-item">
+            <span class="num">02 / LEAD RESCUE</span>
+            <h2>MISSED CALL<br>TEXT-BACKS</h2>
+            <p>If you are with a client and miss a call, our system instantly texts the caller back. This captures the
+              lead before they can hang up and call your competitor, recovering thousands in lost revenue.</p>
+          </div>
+          <div class="split-text-item">
+            <span class="num">03 / SYSTEM SYNC</span>
+            <h2>EHR &amp; CALENDAR<br>INTEGRATIONS</h2>
+            <p>We build secure API bridges between your lead generation and your booking software. We support JaneApp,
+              Fresha, Square, and Jobber, with HIPAA-compliant architecture available for clinics.</p>
+          </div>
+          <div class="split-text-item">
+            <span class="num">04 / AUTOMATION</span>
+            <h2>ACCOUNTING &amp;<br>PAYROLL SYNC</h2>
+            <p>Stop doing math on Friday nights. We extract closed tickets, calculate custom practitioner commission
+              splits, and push the final ledger entries directly to QuickBooks and Wagepoint.</p>
+          </div>
         </div>
-        <div class="section-counter">
-          <span class="section-counter-current">01</span> / 03
-        </div>
-      </div>
 
-      <div class="svc-content-wrapper">
-        <div class="content-section phase-0">
-          <h1 class="hero-title">AI RECEPTIONISTS</h1>
-          <div class="hero-subtitle">
-            <p>Deploying 24/7 Voice & Chat agents</p>
-            <p>that answer calls and book appointments.</p>
+        <div class="split-right">
+          <div class="split-card-item">
+            <img loading="lazy" decoding="async" src="images/svc-ai-receptionist.webp" alt="AI voice receptionist"
+              width="640" height="720">
           </div>
-        </div>
-        <div class="content-section phase-1">
-          <h1 class="hero-title">LEAD RESCUE</h1>
-          <div class="hero-subtitle">
-            <p>Missed call text-backs and unified inboxes</p>
-            <p>so you never lose a client to voicemail.</p>
+          <div class="split-card-item">
+            <img loading="lazy" decoding="async" src="images/svc-lead-rescue.webp" alt="Missed call text back"
+              width="640" height="720">
           </div>
-        </div>
-        <div class="content-section phase-2">
-          <h1 class="hero-title">LEDGER SYNC</h1>
-          <div class="hero-subtitle">
-            <p>Automating commission math and pushing</p>
-            <p>POS sales directly to QuickBooks.</p>
+          <div class="split-card-item">
+            <img loading="lazy" decoding="async" src="images/svc-booking-sync.webp" alt="Booking software sync"
+              width="640" height="720">
+          </div>
+          <div class="split-card-item">
+            <img loading="lazy" decoding="async" src="images/svc-financial.webp" alt="Financial dashboard" width="640"
+              height="720">
           </div>
         </div>
       </div>
     </section>
-  </div>
 
-  <section class="bento-section light-theme section-framed" id="core-services"
-    style="background-color: #f9f9f9; padding: 150px 0 100px;">
-    <div class="section-frame">
-      <span class="sf-line left"></span><span class="sf-line right"></span>
-    </div>
-
-    <div class="section-divider-wrap" style="position: absolute; top: 0; left: 0; width: 100%; z-index: 1000;">
-      <div class="horizontal-divider dark-lines divider-flex" style="top: 80px;">
-        <div class="line-seg"></div>
-        <div class="badge"
-          style="background-color: #f9f9f9 !important; color: #000; border: 1px solid rgba(0,0,0,0.15);">OUR CORE
-          SERVICES</div>
-        <div class="line-seg"></div>
-        <div class="diamond left"></div>
-        <div class="diamond right"></div>
+    <section class="approach-sec dark-theme section-framed">
+      <div class="section-frame light-lines" aria-hidden="true">
+        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
+          class="sf-line right"></span>
+        <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
+          class="sf-dia br"></span>
       </div>
-    </div>
 
-    <div class="bento-header gs-reveal-up" style="margin-top: 40px; padding: 0 20px;">
-      <h2 class="section-title text-center" style="color: #000; margin: 0;">WHAT WE ACTUALLY BUILD<br>FOR YOUR BUSINESS
-      </h2>
-    </div>
+      <div class="horizontal-divider light-lines divider-flex">
+        <div class="line-seg"></div>
+        <div class="badge">DEPLOYMENT FRAMEWORK</div>
+        <div class="line-seg"></div>
+      </div>
 
-    <div class="bento-grid gs-reveal-up">
-      <div class="bento-card dark-card bento-col-left"
-        style="background: linear-gradient(135deg, #151515 0%, #050505 100%); border: 1px solid rgba(0,0,0,0.1);">
-        <div class="bento-content">
-          <h3 style="color: #fff;">1. AI VOICE & CHAT RECEPTIONISTS</h3>
-          <p style="color: #aaa; font-size: 1.05rem;">We build custom AI agents that answer your phones on the first
-            ring, 24/7. They screen out spam, answer specific FAQs, and book appointments directly into your calendar.
-          </p>
-          <ul class="bento-list" style="margin-top: 30px;">
-            <li><i class="fa-solid fa-chevron-right arrow-icon" style="color: #22c55e;"></i> Voice AI for inbound calls
-            </li>
-            <li><i class="fa-solid fa-chevron-right arrow-icon" style="color: #22c55e;"></i> Web chat booking widgets
-            </li>
-            <li><i class="fa-solid fa-chevron-right arrow-icon" style="color: #22c55e;"></i> Automated lead
-              qualification</li>
+      <div class="approach-grid">
+        <div class="approach-content gs-reveal-up">
+          <h2 class="section-title">A PROVEN FRAMEWORK<br>FOR AUTOMATION</h2>
+          <p class="approach-desc">We combine deep platform knowledge with powerful automation tools to deliver systems
+            that drive immediate results and save countless hours.</p>
+
+          <ul class="approach-list">
+            <li><span class="num">DAYS 01-07</span> <span class="text">Discovery &amp; Tech Audit</span></li>
+            <li><span class="num">DAYS 07-14</span> <span class="text">CRM &amp; Pipeline Build</span></li>
+            <li><span class="num">DAYS 14-21</span> <span class="text">AI Agent Training (Voice/Chat)</span></li>
+            <li><span class="num">DAYS 21-30</span> <span class="text">POS Sync &amp; Go-Live</span></li>
           </ul>
+
+          <p class="approach-foot-note">From handshake to autonomous front desk in 4 weeks.</p>
         </div>
-        <div class="bento-footer-text" style="color: #555;">NEVER MISS A CALL</div>
+
+        <div class="approach-globe-wrap gs-reveal-up">
+          <canvas id="d3-globe-canvas"></canvas>
+          <img loading="lazy" decoding="async" src="images/new images/Glowing Glass Rings.webp" alt=""
+            class="canvas-mobile-bg" aria-hidden="true" width="600" height="600">
+          <div class="globe-hint">Drag to rotate • Scroll to zoom</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section dark-theme section-framed" id="industry-routing">
+      <div class="section-frame light-lines" aria-hidden="true">
+        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
+          class="sf-line right"></span>
+        <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
+          class="sf-dia br"></span>
       </div>
 
-      <div class="bento-card light-card bento-col-wide-top"
-        style="border: 1px solid rgba(0,0,0,0.08); background: #fff;">
-        <div class="bento-content" style="max-width: 600px;">
-          <h3 style="color: #000;">2. MISSED CALL TEXT-BACK</h3>
-          <p style="color: #555; font-size: 1.05rem;">Never lose a lead to a competitor because you were busy with a
-            client. If a call goes to voicemail, our system instantly texts the caller back within 5 seconds to capture
-            the lead and start the booking process.</p>
-        </div>
-      </div>
-      <div class="bento-card dark-card bento-col-right-top"
-        style="background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); border: 1px solid rgba(255,255,255,0.1);">
-        <div class="bento-content">
-          <h3 style="color: #fff;">6. 24/7 DEDICATED SUPPORT</h3>
-          <p style="color: #aaa; font-size: 1.05rem;">You aren't just buying software; you are partnering with an
-            engineering team. We monitor your automations around the clock to ensure absolutely zero downtime.</p>
-        </div>
-      </div>
-      <div class="bento-split-col">
-        <div class="bento-card dark-card bento-mini center-text"
-          style="background: #111; justify-content: center; border: 1px solid rgba(255,255,255,0.1);">
-          <i class="fa-solid fa-inbox" style="font-size: 2.5rem; color: #fff; margin-bottom: 16px;"></i>
-          <h3 style="color: #fff; font-size: 1.1rem; margin: 0;">3. UNIFIED<br>INBOX</h3>
-          <p
-            style="font-size: 0.75rem; margin-top: 8px; color: #888; text-transform: uppercase; letter-spacing: 0.05em;">
-            IG, FB, SMS in one app</p>
-        </div>
-        <div class="bento-card dark-card bento-mini center-text"
-          style="background: #111; justify-content: center; border: 1px solid rgba(255,255,255,0.1);">
-          <i class="fa-solid fa-star" style="font-size: 2.5rem; color: #fff; margin-bottom: 16px;"></i>
-          <h3 style="color: #fff; font-size: 1.1rem; margin: 0;">4. REVIEW<br>ENGINE</h3>
-          <p
-            style="font-size: 0.75rem; margin-top: 8px; color: #888; text-transform: uppercase; letter-spacing: 0.05em;">
-            Auto Google Requests</p>
+      <div class="section-divider-wrap">
+        <div class="horizontal-divider light-lines divider-flex">
+          <div class="line-seg"></div>
+          <div class="badge" style="background-color: var(--bg-dark);">SPECIALIZED ECOSYSTEMS</div>
+          <div class="line-seg"></div>
+          <div class="diamond left"></div>
+          <div class="diamond right"></div>
         </div>
       </div>
 
-      <div class="bento-card dark-card bento-col-right-bot"
-        style="background: linear-gradient(135deg, #111 0%, #000 100%); border: 1px solid rgba(255,255,255,0.1);">
-        <div class="bento-content">
-          <h3 style="color: #fff;">5. POS & PAYROLL SYNC</h3>
-          <p style="color: #aaa;">We connect your scheduling app directly to QuickBooks. Our system calculates
-            practitioner commissions and pushes clean journal entries automatically.</p>
+      <div class="pricing-header-row gs-reveal-up">
+        <div class="pricing-title-block">
+          <h2 class="section-title">SEE HOW WE PACKAGE THIS<br>FOR YOUR INDUSTRY</h2>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="capabilities-sec light-theme section-framed"
-    style="padding: 150px 0 150px; background-color: #ffffff;">
-    <div class="section-frame">
-      <span class="sf-line bottom"></span><span class="sf-line left"></span><span class="sf-line right"></span>
-      <span class="sf-dia bl"></span><span class="sf-dia br"></span>
-    </div>
+      <div class="pricing-grid gs-reveal-up">
+        <div class="p-card dark p-card-anim" data-tab-label="Clinics">
+          <div class="p-card-top">
+            <h3 class="p-plan-name">CLINICS &amp; MEDSPAS</h3>
+            <p class="p-plan-desc">HIPAA-compliant automation designed to handle patient bookings, waitlists, and
+              secure communications.</p>
+          </div>
+          <div class="p-card-bot">
+            <a href="industry-clinics.html" class="btn-custom-quote">
+              <span class="text">View Clinic Pricing</span>
+              <div class="icon" aria-hidden="true"><svg class="icon icon-stroke">
+                  <use href="#i-arrow-r" />
+                </svg></div>
+            </a>
+          </div>
+        </div>
 
-    <div class="section-divider-wrap" style="position: absolute; top: 0; left: 0; width: 100%; z-index: 1000;">
-      <div class="horizontal-divider dark-lines divider-flex" style="top: 80px;">
+        <div class="p-card dark p-card-anim" data-tab-label="Salons">
+          <div class="p-card-top">
+            <h3 class="p-plan-name">SALONS &amp; BARBERS</h3>
+            <p class="p-plan-desc">Keep your chairs full with missed-call text-backs, VIP retention campaigns, and
+              automated review generation.</p>
+          </div>
+          <div class="p-card-bot">
+            <a href="industry-salons.html" class="btn-custom-quote">
+              <span class="text">View Salon Pricing</span>
+              <div class="icon" aria-hidden="true"><svg class="icon icon-stroke">
+                  <use href="#i-arrow-r" />
+                </svg></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="p-card dark p-card-anim" data-tab-label="Home Services">
+          <div class="p-card-top">
+            <h3 class="p-plan-name">HOME SERVICES</h3>
+            <p class="p-plan-desc">Stop doing admin in the truck. Capture leads instantly and automate your quoting and
+              invoicing process.</p>
+          </div>
+          <div class="p-card-bot">
+            <a href="industry-services.html" class="btn-custom-quote">
+              <span class="text">View Services Pricing</span>
+              <div class="icon" aria-hidden="true"><svg class="icon icon-stroke">
+                  <use href="#i-arrow-r" />
+                </svg></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-sec light-theme section-framed">
+      <div class="section-frame" aria-hidden="true">
+        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
+          class="sf-line right"></span>
+        <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
+          class="sf-dia br"></span>
+      </div>
+
+      <div class="horizontal-divider dark-lines divider-flex">
         <div class="line-seg"></div>
-        <div class="badge"
-          style="background-color: #ffffff !important; color: #000; border: 1px solid rgba(0,0,0,0.15);">INTEGRATIONS
-        </div>
-        <div class="line-seg"></div>
-        <div class="diamond left"></div>
-        <div class="diamond right"></div>
-      </div>
-    </div>
-
-    <div class="cap-header gs-reveal-up" style="margin-top: 40px; padding: 0 20px;">
-      <h2 class="section-title text-center" style="color: #000; margin: 0;">SOFTWARE WE SYNC WITH</h2>
-      <p style="text-align: center; color: #666; max-width: 600px; margin: 20px auto 0; font-size: 1.05rem;">We build
-        secure API bridges into the tools you already use, creating a seamless flow of data from lead capture to final
-        invoice.</p>
-    </div>
-
-    <div class="cap-grid gs-reveal-up">
-
-      <div class="cap-item">
-        <span class="cap-number">FRONT DESK</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">AI RECEPTION</div>
-          <p class="cap-subtext">Human-like voice agents that answer missed calls and book clients instantly.</p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">SCHEDULING</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">SMART CALENDAR</div>
-          <p class="cap-subtext">Fill empty slots, handle rescheduling, and eliminate no-shows automatically.</p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">COMMS</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">UNIFIED INBOX</div>
-          <p class="cap-subtext">Bring SMS, email, voice calls, and social DMs into one single operational dashboard.
-          </p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">MARKETING</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">SOCIAL CONVERSION</div>
-          <p class="cap-subtext">Turn casual Instagram and Facebook commenters directly into paying customers.</p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">INTAKE</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">CLIENT ONBOARDING</div>
-          <p class="cap-subtext">Streamline digital forms, waivers, and records securely into your database.</p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">BILLING</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">AUTO-INVOICING</div>
-          <p class="cap-subtext">Generate, send, and track payments without manual end-of-day data entry.</p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">RETENTION</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">REVIEW GENERATION</div>
-          <p class="cap-subtext">Automatically follow up with happy clients to build your 5-star online reputation.</p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">NURTURE</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">DB REACTIVATION</div>
-          <p class="cap-subtext">Wake up cold leads and past clients with targeted, conversational SMS campaigns.</p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">WEB</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">SITE CONCIERGE</div>
-          <p class="cap-subtext">Transform your static website into an interactive, high-converting booking engine.</p>
-        </div>
-      </div>
-
-      <div class="cap-item">
-        <span class="cap-number">BACKEND</span>
-        <div class="cap-content-wrap">
-          <div class="cap-logo">CUSTOM LOGIC</div>
-          <p class="cap-subtext">Deploy intelligent background rules that run your business administration while you
-            sleep.</p>
-        </div>
-      </div>
-
-      <a href="contact.html" class="cap-item join-us-card dark-theme">
-        <span class="logo-small" style="color: #fff;">Innovaition</span>
-        <h4>BUILD YOUR CUSTOM AUTOMATION ECOSYSTEM</h4>
-        <div class="join-btn">Let's Get Started <i class="fa-solid fa-arrow-right"></i></div>
-        <div class="rating"><i class="fa-solid fa-shield-halved" style="color: #22c55e;"></i> <span>100% Secure &
-            Private</span></div>
-      </a>
-
-    </div>
-  </section>
-
-  <section id="split-pin-wrapper" class="dark-theme section-framed">
-    <div class="section-frame light-lines">
-      <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-        class="sf-line right"></span>
-      <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
-        class="sf-dia br"></span>
-    </div>
-
-    <div class="horizontal-divider light-lines divider-flex" style="top: 80px; z-index: 1000;">
-      <div class="line-seg"></div>
-      <div class="badge">HOW IT WORKS</div>
-      <div class="line-seg"></div>
-    </div>
-
-    <div class="split-scroll-container">
-      <div class="split-left">
-        <div class="split-text-item">
-          <span class="num">01 / AI VOICE AGENTS</span>
-          <h2>24/7 INBOUND<br>RECEPTIONIST</h2>
-          <p>We deploy custom-trained AI voice assistants that answer your business phone on the first ring, screen out
-            spam, answer pricing questions, and book appointments directly onto your calendar.</p>
-        </div>
-        <div class="split-text-item">
-          <span class="num">02 / LEAD RESCUE</span>
-          <h2>MISSED CALL<br>TEXT-BACKS</h2>
-          <p>If you are with a client and miss a call, our system instantly texts the caller back. This captures the
-            lead before they can hang up and call your competitor, recovering thousands in lost revenue.</p>
-        </div>
-        <div class="split-text-item">
-          <span class="num">03 / SYSTEM SYNC</span>
-          <h2>EHR & CALENDAR<br>INTEGRATIONS</h2>
-          <p>We build secure API bridges between your lead generation and your booking software. We support JaneApp,
-            Fresha, Square, and Jobber, with fully HIPAA-compliant architecture available for clinics.</p>
-        </div>
-        <div class="split-text-item">
-          <span class="num">04 / AUTOMATION</span>
-          <h2>ACCOUNTING &<br>PAYROLL SYNC</h2>
-          <p>Stop doing math on Friday nights. We extract closed tickets, calculate custom practitioner commission
-            splits, and push the final ledger entries directly to QuickBooks and Wagepoint.</p>
-        </div>
-      </div>
-
-      <div class="split-right">
-        <div class="split-card-item">
-          <img loading="lazy" decoding="async" src="images/svc-ai-receptionist.webp"
-            alt="AI voice receptionist">
-        </div>
-        <div class="split-card-item">
-          <img loading="lazy" decoding="async" src="images/svc-lead-rescue.webp"
-            alt="Missed call text back">
-        </div>
-        <div class="split-card-item">
-          <img loading="lazy" decoding="async" src="images/svc-booking-sync.webp"
-            alt="Booking software sync">
-        </div>
-        <div class="split-card-item">
-          <img loading="lazy" decoding="async" src="images/svc-financial.webp"
-            alt="Financial dashboard">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="approach-sec dark-theme section-framed">
-    <div class="section-frame light-lines">
-      <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-        class="sf-line right"></span>
-      <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
-        class="sf-dia br"></span>
-    </div>
-
-    <div class="horizontal-divider light-lines divider-flex">
-      <div class="line-seg"></div>
-      <div class="badge">DEPLOYMENT FRAMEWORK</div>
-      <div class="line-seg"></div>
-    </div>
-
-    <div class="approach-grid">
-      <div class="approach-content gs-reveal-up" style="padding-left: 40px;">
-        <h2 class="section-title">A PROVEN FRAMEWORK<br>FOR AUTOMATION</h2>
-        <p class="approach-desc">We combine deep platform knowledge with powerful automation tools to deliver systems
-          that drive immediate results and save countless hours.</p>
-
-        <ul class="approach-list">
-          <li>
-            <span class="num">DAYS 01-07</span> <span class="text">Discovery & Tech Audit</span>
-          </li>
-          <li>
-            <span class="num">DAYS 07-14</span> <span class="text">CRM & Pipeline Build</span>
-          </li>
-          <li>
-            <span class="num">DAYS 14-21</span> <span class="text">AI Agent Training (Voice/Chat)</span>
-          </li>
-          <li>
-            <span class="num">DAYS 21-30</span> <span class="text">POS Sync & Go-Live</span>
-          </li>
-        </ul>
-
-        <p
-          style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; color: #ffffff; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">
-          From handshake to fully autonomous front desk in just 4 weeks.
-        </p>
-      </div>
-
-      <div class="approach-globe-wrap gs-reveal-up">
-        <canvas id="d3-globe-canvas"></canvas>
-        <img loading="lazy" decoding="async" src="images/new images/Glowing Glass Rings.webp" alt="" class="canvas-mobile-bg" aria-hidden="true">
-        <div class="globe-hint">Drag to rotate • Scroll to zoom</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pricing-section dark-theme section-framed" id="industry-routing" style="padding: 160px 0 100px;">
-    <div class="section-frame light-lines">
-      <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-        class="sf-line right"></span>
-      <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
-        class="sf-dia br"></span>
-    </div>
-
-    <div class="section-divider-wrap" style="position: absolute; top: 0; left: 0; width: 100%; z-index: 1000;">
-      <div class="horizontal-divider light-lines divider-flex" style="top: 80px;">
-        <div class="line-seg"></div>
-        <div class="badge"
-          style="background-color: var(--bg-dark) !important; color: #fff; border: 1px solid rgba(255,255,255,0.15);">
-          SPECIALIZED ECOSYSTEMS</div>
+        <div class="badge">SERVICES FAQ</div>
         <div class="line-seg"></div>
         <div class="diamond left"></div>
         <div class="diamond right"></div>
       </div>
-    </div>
 
-    <div class="pricing-header-row gs-reveal-up"
-      style="justify-content: center; text-align: center; margin-top: 40px; margin-bottom: 60px;">
-      <div class="pricing-title-block">
-        <h2 class="section-title">SEE HOW WE PACKAGE THIS<br>FOR YOUR INDUSTRY</h2>
-      </div>
-    </div>
+      <div class="faq-container">
+        <h2 class="faq-title gs-reveal-up">ANSWERS TO<br>COMMON QUERIES</h2>
 
-    <div class="pricing-grid gs-reveal-up">
-      <div class="p-card dark p-card-anim" data-tab-label="Clinics"
-        style="border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
-        <div class="p-card-top">
-          <h3 class="p-plan-name">CLINICS & MEDSPAS</h3>
-          <p class="p-plan-desc">HIPAA-compliant automation designed to handle patient bookings, waitlists, and secure
-            communications.</p>
-        </div>
-        <div class="p-card-bot" style="margin-top: 40px;">
-          <a href="industry-clinics.html" class="btn-custom-quote" style="background: #fff; color: #000; width: 100%;">
-            <span class="text" style="flex-grow: 1; text-align: center;">View Clinic Pricing</span>
-            <div class="icon" style="border-left: 1px solid rgba(0,0,0,0.2);"><i class="fa-solid fa-arrow-right"></i>
+        <div class="faq-split-layout gs-reveal-up">
+          <div class="faq-left">
+            <div class="faq-row-header">
+              <span>QUESTIONS</span>
             </div>
-          </a>
-        </div>
-      </div>
 
-      <div class="p-card dark p-card-anim" data-tab-label="Salons"
-        style="border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
-        <div class="p-card-top">
-          <h3 class="p-plan-name">SALONS & BARBERS</h3>
-          <p class="p-plan-desc">Keep your chairs full with missed-call text-backs, VIP retention campaigns, and
-            automated review generation.</p>
-        </div>
-        <div class="p-card-bot" style="margin-top: 40px;">
-          <a href="industry-salons.html" class="btn-custom-quote" style="background: #fff; color: #000; width: 100%;">
-            <span class="text" style="flex-grow: 1; text-align: center;">View Salon Pricing</span>
-            <div class="icon" style="border-left: 1px solid rgba(0,0,0,0.2);"><i class="fa-solid fa-arrow-right"></i>
+            <div class="faq-question-item active" data-target="ans-1" role="button" tabindex="0">
+              <span>DO I HAVE TO RIP OUT MY CURRENT SOFTWARE?</span> <i class="fa-solid fa-minus"
+                aria-hidden="true"></i>
             </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="p-card dark p-card-anim" data-tab-label="Home Services"
-        style="border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); border-right: none;">
-        <div class="p-card-top">
-          <h3 class="p-plan-name">HOME SERVICES</h3>
-          <p class="p-plan-desc">Stop doing admin in the truck. Capture leads instantly and automate your quoting and
-            invoicing process.</p>
-        </div>
-        <div class="p-card-bot" style="margin-top: 40px;">
-          <a href="industry-services.html" class="btn-custom-quote" style="background: #fff; color: #000; width: 100%;">
-            <span class="text" style="flex-grow: 1; text-align: center;">View Services Pricing</span>
-            <div class="icon" style="border-left: 1px solid rgba(0,0,0,0.2);"><i class="fa-solid fa-arrow-right"></i>
+            <div class="faq-question-item" data-target="ans-2" role="button" tabindex="0">
+              <span>WHAT IF I'M NOT TECH-SAVVY?</span> <i class="fa-solid fa-plus" aria-hidden="true"></i>
             </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq-sec light-theme section-framed">
-    <div class="section-frame">
-      <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-        class="sf-line right"></span>
-      <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
-        class="sf-dia br"></span>
-    </div>
-
-    <div class="horizontal-divider dark-lines divider-flex">
-      <div class="line-seg"></div>
-      <div class="badge">SERVICES FAQ</div>
-      <div class="line-seg"></div>
-      <div class="diamond left"></div>
-      <div class="diamond right"></div>
-    </div>
-
-    <div class="faq-container">
-      <h2 class="faq-title gs-reveal-up">ANSWERS TO<br>COMMON QUERIES</h2>
-
-      <div class="faq-split-layout gs-reveal-up">
-        <div class="faq-left">
-          <div class="faq-row-header">
-            <span>QUESTIONS</span>
+            <div class="faq-question-item" data-target="ans-3" role="button" tabindex="0">
+              <span>WHO OWNS THE DATA AND THE LEADS?</span> <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </div>
+            <div class="faq-question-item no-border" data-target="ans-4" role="button" tabindex="0">
+              <span>ARE THERE HIDDEN API OR MESSAGING FEES?</span> <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </div>
           </div>
 
-          <div class="faq-question-item active" data-target="ans-1">
-            DO I HAVE TO RIP OUT MY CURRENT SOFTWARE? <i class="fa-solid fa-minus"></i>
-          </div>
-          <div class="faq-question-item" data-target="ans-2">
-            WHAT IF I'M NOT TECH-SAVVY? <i class="fa-solid fa-plus"></i>
-          </div>
-          <div class="faq-question-item" data-target="ans-3">
-            WHO OWNS THE DATA AND THE LEADS? <i class="fa-solid fa-plus"></i>
-          </div>
-          <div class="faq-question-item no-border" data-target="ans-4">
-            ARE THERE HIDDEN API OR MESSAGING FEES? <i class="fa-solid fa-plus"></i>
-          </div>
-        </div>
+          <div class="faq-right">
+            <div class="faq-row-header desktop-only">
+              <span>ANSWERS</span>
+            </div>
 
-        <div class="faq-right">
-          <div class="faq-row-header desktop-only">
-            <span>ANSWERS</span>
-          </div>
-
-          <div class="faq-answer-display">
-            <div class="faq-answer-text active" id="ans-1">
-              <p>Not at all. We build our automation ecosystems to layer *on top* of the tools you already use (like
-                JaneApp, Square, or Jobber) via secure API connections. We enhance your current workflow, we don't
-                replace it.</p>
-            </div>
-            <div class="faq-answer-text" id="ans-2">
-              <p>You don't need to be. We handle the entire build, API integration, and AI training. Once we go live, we
-                give you one simple mobile app (the Unified Inbox) to manage everything. If you can use text messaging,
-                you can use our system.</p>
-            </div>
-            <div class="faq-answer-text" id="ans-3">
-              <p>You do. We build and host the infrastructure, but you retain 100% ownership of your patient/client
-                records, leads, phone numbers, and historical data.</p>
-            </div>
-            <div class="faq-answer-text" id="ans-4">
-              <p>No. Transparency is one of our core values. Our monthly retainer packages cover the hosting, API syncs,
-                text message segment costs, and AI usage. There are no surprise bills at the end of the month.</p>
+            <div class="faq-answer-display">
+              <div class="faq-answer-text active" id="ans-1">
+                <p>Not at all. We build our automation ecosystems to layer on top of the tools you already use (like
+                  JaneApp, Square, or Jobber) via secure API connections. We enhance your current workflow, we don't
+                  replace it.</p>
+              </div>
+              <div class="faq-answer-text" id="ans-2">
+                <p>You don't need to be. We handle the entire build, API integration, and AI training. Once we go live,
+                  we give you one simple mobile app (the Unified Inbox) to manage everything. If you can use text
+                  messaging, you can use our system.</p>
+              </div>
+              <div class="faq-answer-text" id="ans-3">
+                <p>You do. We build and host the infrastructure, but you retain 100% ownership of your patient/client
+                  records, leads, phone numbers, and historical data.</p>
+              </div>
+              <div class="faq-answer-text" id="ans-4">
+                <p>No. Transparency is one of our core values. Our monthly retainer packages cover the hosting, API
+                  syncs, text message segment costs, and AI usage. There are no surprise bills at the end of the month.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-globe-sec dark-theme section-framed">
-    <div class="section-frame light-lines">
-      <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-        class="sf-line right"></span>
-      <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
-        class="sf-dia br"></span>
-    </div>
-
-    <div class="horizontal-divider light-lines divider-flex" style="top: 80px; z-index: 1000;">
-      <div class="line-seg"></div>
-      <div class="badge">INITIATE DEPLOYMENT</div>
-      <div class="line-seg"></div>
-    </div>
-
-    <canvas id="cta-globe-canvas"></canvas>
-    <img loading="lazy" decoding="async" src="images/new images/Holographic Tree Glow.webp" alt="" class="canvas-mobile-bg" aria-hidden="true">
-
-    <div class="glow-orb top-left"></div>
-    <div class="glow-orb bottom-right"></div>
-
-    <div class="cta-globe-content gs-reveal-up">
-      <div class="cta-badge">
-        <div class="ping-dot"></div>
-        <span>AI INNOVATION</span>
-        <div class="ping-dot delayed"></div>
+    <section class="cta-globe-sec dark-theme section-framed">
+      <div class="section-frame light-lines" aria-hidden="true">
+        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
+          class="sf-line right"></span>
+        <span class="sf-dia tl"></span><span class="sf-dia tr"></span><span class="sf-dia bl"></span><span
+          class="sf-dia br"></span>
       </div>
 
-      <h2 class="massive-connect-title">
-        <span class="light-text">Engineer your</span>
-        <span class="gradient-text-wrap">
-          <span class="gradient-text">Future</span>
-          <span class="gradient-blur">Future</span>
-          <div class="gradient-underline"></div>
-        </span>
-      </h2>
-
-      <div class="cta-desc-wrap">
-        <p class="cta-desc-main">Transform your business operations with our <span>custom AI automation</span></p>
-        <p class="cta-desc-sub">Select your industry to see exactly how our ecosystems save time, eliminate missed
-          leads, and increase your revenue.</p>
+      <div class="horizontal-divider light-lines divider-flex">
+        <div class="line-seg"></div>
+        <div class="badge">INITIATE DEPLOYMENT</div>
+        <div class="line-seg"></div>
       </div>
 
-      <div class="cta-btn-group">
-        <a href="contact.html" class="cta-pill">
-          <span class="cta-pill-text">Book a discovery call</span>
-          <span class="cta-pill-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
+      <canvas id="cta-globe-canvas"></canvas>
+      <img loading="lazy" decoding="async" src="images/new images/Holographic Tree Glow.webp" alt=""
+        class="canvas-mobile-bg" aria-hidden="true" width="768" height="1024">
+
+      <div class="glow-orb top-left" aria-hidden="true"></div>
+      <div class="glow-orb bottom-right" aria-hidden="true"></div>
+
+      <div class="cta-globe-content gs-reveal-up">
+        <div class="cta-badge">
+          <div class="ping-dot"></div>
+          <span>AI INNOVATION</span>
+          <div class="ping-dot delayed"></div>
+        </div>
+
+        <h2 class="massive-connect-title">
+          <span class="light-text">Engineer your</span>
+          <span class="gradient-text-wrap">
+            <span class="gradient-text">Future</span>
+            <span class="gradient-blur" aria-hidden="true">Future</span>
+            <div class="gradient-underline"></div>
           </span>
-        </a>
-        <a href="industries.html" class="cta-pill">
-          <span class="cta-pill-text">View Industries & Pricing</span>
-          <span class="cta-pill-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </span>
-        </a>
+        </h2>
+
+        <div class="cta-desc-wrap">
+          <p class="cta-desc-main">Transform your business operations with our <span>custom AI automation</span></p>
+          <p class="cta-desc-sub">Select your industry to see how our ecosystems save time, eliminate missed leads, and
+            increase your revenue.</p>
+        </div>
+
+        <div class="cta-btn-group">
+          <a href="contact.html" class="cta-pill">
+            <span class="cta-pill-text">Book a Discovery Call</span>
+            <span class="cta-pill-icon" aria-hidden="true">
+              <svg class="icon icon-stroke" width="16" height="16">
+                <use href="#i-arrow-ur" />
+              </svg>
+            </span>
+          </a>
+          <a href="industries.html" class="cta-pill">
+            <span class="cta-pill-text">View Industries &amp; Pricing</span>
+            <span class="cta-pill-icon" aria-hidden="true">
+              <svg class="icon icon-stroke" width="16" height="16">
+                <use href="#i-arrow-ur" />
+              </svg>
+            </span>
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer-section dark-theme">
-    <div class="footer-watermark">innovAItion</div>
-
-    <div class="footer-column-stack">
-
-      <div class="fm-frame">
-        <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition" class="fm-footer-logo">
-        <p class="fm-tagline">
-          <strong>We help local businesses harness the power of AI</strong> to automate workflows, capture every lead,
-          and fill their calendars on autopilot.
-        </p>
-
-        <p class="fm-cta-label">BOOK A CALL AND LET’S SEE WHAT WE CAN DO.</p>
-        <a href="contact.html" class="cta-pill">
-          <span class="cta-pill-text">Book a discovery call</span>
-          <span class="cta-pill-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </span>
-        </a>
-
-        <div class="fm-links-grid">
-          <div class="fm-links-col">
-            <span class="footer-label">MAIN LINKS</span>
-            <ul>
-              <li><a href="index.html">Home <i class="fa-solid fa-arrow-up-right fm-link-icon"></i></a></li>
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="services.html">Services</a></li>
-              <li><a href="contact.html">Contact Us</a></li>
-              <li><a href="blog.html">Blog</a></li>
-            </ul>
-          </div>
-          <div class="fm-links-col">
-            <span class="footer-label">INDUSTRIES</span>
-            <ul>
-              <li><a href="industries.html">Overview</a></li>
-              <li><a href="industry-clinics.html">Clinics & MedSpas</a></li>
-              <li><a href="industry-salons.html">Salons & Barbers</a></li>
-              <li><a href="industry-services.html">Home Services</a></li>
-            </ul>
-          </div>
-          <div class="fm-links-col">
-            <span class="footer-label">LEGAL</span>
-            <ul>
-              <li><a href="privacy-policy.html">Privacy Policy</a></li>
-              <li><a href="terms.html">Terms of Service</a></li>
-              <li><a href="cookie-policy.html">Cookie Policy</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="fm-info-block">
-        <span class="footer-label">CONTACT</span>
-        <a href="tel:+18554612447" class="fm-info-line">(855) 461-2447</a>
-        <a href="mailto:growth@innovaition.ca" class="fm-info-line"
-          style="text-transform: uppercase;">GROWTH@INNOVAITION.CA</a>
-      </div>
-
-      <div class="fm-info-block">
-        <span class="footer-label">ADDRESS</span>
-        <p class="fm-info-title">Innovaition Agency</p>
-        <p class="fm-info-text">Proudly based in Calgary, Alberta, Canada.<br>Serving businesses across North America.
-        </p>
-      </div>
-
-      <div class="fm-info-block">
-        <span class="footer-label">SOCIAL</span>
-        <div class="fm-socials">
-          <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/"
-            target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/innovaition_ai/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.tiktok.com/@innovaition_ai" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="https://x.com/AI_InnovAItion" target="_blank" aria-label="X (Twitter)"><i
-              class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" aria-label="Pinterest"><i
-              class="fa-brands fa-pinterest"></i></a>
-          <a href="https://www.threads.com/@innovaition_ai?xmt=AQF0bJjYNcUroOSetEq2s9wvZsmsnwnPyalJeNqZ0_Mq1Gw"
-            target="_blank" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
-          <a href="https://www.google.com/search?sca_esv=b1a26de8ae204cfe&amp;rlz=1C1HKFL_enCA1196CA1196&amp;sxsrf=ANbL-n6HQkjr490y3WXaL_MoQVsXY2jKCQ%3A1777535752340&amp;q=innovAItion&amp;stick=H4sIAAAAAAAAAONgU1I1qLBIskhKSrI0s7RMSrQwSk6yMqgwNTQ3MjBNNDUzTbG0TDZPWcTKnZmXl1_m6FmSmZ8HAC8-xOE3AAAA&amp;mat=CVUVlP9gX_Ph&amp;ved=2ahUKEwje29_YjJWUAxXFETQIHW7hF48QrMcEegQIHBAC"
-            target="_blank" aria-label="Google"><i class="fa-brands fa-google"></i></a>
-        </div>
-      </div>
-
-    </div>
+    <div class="footer-watermark" aria-hidden="true">innovAItion</div>
 
     <div class="footer-framed-box gs-reveal-up">
       <div class="footer-top">
-
         <div class="footer-col brand-col">
-          <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition" class="fm-footer-logo">
+          <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition"
+            class="fm-footer-logo" width="160" height="40">
           <p style="font-size: 1.1rem; color: #888; line-height: 1.5;"><strong
               style="color: #fff; font-weight: 600;">End-to-end AI automation for local
               businesses.</strong> Built to eliminate admin work and fill your calendar.</p>
@@ -811,12 +816,10 @@
               style="font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 15px;">
               Ready to transform your operations?</p>
             <a href="contact.html" class="cta-pill">
-              <span class="cta-pill-text">Book a Free Demo</span>
+              <span class="cta-pill-text">Book a Discovery Call</span>
               <span class="cta-pill-icon" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
+                <svg class="icon icon-stroke" width="16" height="16">
+                  <use href="#i-arrow-ur" />
                 </svg>
               </span>
             </a>
@@ -829,7 +832,7 @@
             <li><a href="about.html">About Us</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="industries.html">Industries</a></li>
-            <li><a href="blog.html">Insights & Blog</a></li>
+            <li><a href="blog.html">Insights &amp; Blog</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
@@ -837,8 +840,8 @@
         <div class="footer-col links-col">
           <span class="footer-label">INDUSTRIES</span>
           <ul class="footer-links">
-            <li><a href="industry-clinics.html">Clinics & MedSpas</a></li>
-            <li><a href="industry-salons.html">Salons & Barbers</a></li>
+            <li><a href="industry-clinics.html">Clinics &amp; MedSpas</a></li>
+            <li><a href="industry-salons.html">Salons &amp; Barbers</a></li>
             <li><a href="industry-services.html">Home Services</a></li>
           </ul>
         </div>
@@ -856,7 +859,9 @@
       <div class="footer-bottom">
         <div class="footer-bot-col">
           <span class="footer-label">CONTACT</span>
-          <p style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 5px;">(855) 461-2447</p>
+          <p style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 5px;">
+            <a href="tel:+18554612447" style="color: inherit; text-decoration: none;">(855) 461-2447</a>
+          </p>
           <a href="mailto:growth@innovaition.ca"
             style="font-size: 1.3rem; font-weight: 700; color: #fff; text-transform: uppercase;">GROWTH@INNOVAITION.CA</a>
         </div>
@@ -871,41 +876,58 @@
           <span class="footer-label">SOCIAL</span>
           <div class="footer-socials">
             <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/" target="_blank"
-              aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" aria-label="Instagram"><i
-                class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" aria-label="TikTok"><i
-                class="fa-brands fa-tiktok"></i></a>
-            <a href="https://x.com/AI_InnovAItion" target="_blank" aria-label="X (Twitter)"><i
-                class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" aria-label="Pinterest"><i
-                class="fa-brands fa-pinterest"></i></a>
-            <a href="https://www.threads.com/@innovaition_ai?xmt=AQF0bJjYNcUroOSetEq2s9wvZsmsnwnPyalJeNqZ0_Mq1Gw"
-              target="_blank" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
-            <a href="https://www.google.com/search?sca_esv=b1a26de8ae204cfe&amp;rlz=1C1HKFL_enCA1196CA1196&amp;sxsrf=ANbL-n6HQkjr490y3WXaL_MoQVsXY2jKCQ%3A1777535752340&amp;q=innovAItion&amp;stick=H4sIAAAAAAAAAONgU1I1qLBIskhKSrI0s7RMSrQwSk6yMqgwNTQ3MjBNNDUzTbG0TDZPWcTKnZmXl1_m6FmSmZ8HAC8-xOE3AAAA&amp;mat=CVUVlP9gX_Ph&amp;ved=2ahUKEwje29_YjJWUAxXFETQIHW7hF48QrMcEegQIHBAC"
-              target="_blank" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+              rel="noopener noreferrer" aria-label="Facebook"><svg class="icon">
+                <use href="#i-fb" />
+              </svg></a>
+            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram"><svg class="icon">
+                <use href="#i-ig" />
+              </svg></a>
+            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+              aria-label="TikTok"><svg class="icon">
+                <use href="#i-tt" />
+              </svg></a>
+            <a href="https://x.com/AI_InnovAItion" target="_blank" rel="noopener noreferrer"
+              aria-label="X (Twitter)"><svg class="icon">
+                <use href="#i-x" />
+              </svg></a>
+            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest"><svg class="icon">
+                <use href="#i-pin" />
+              </svg></a>
+            <a href="https://www.threads.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+              aria-label="Threads"><svg class="icon">
+                <use href="#i-threads" />
+              </svg></a>
+            <a href="https://www.google.com/search?q=innovAItion+Calgary" target="_blank" rel="noopener noreferrer"
+              aria-label="Google Business Profile"><svg class="icon">
+                <use href="#i-google" />
+              </svg></a>
           </div>
         </div>
 
         <div class="footer-bot-col">
           <span class="footer-label">LEGAL</span>
-          <p style="font-size: 0.85rem; color: #888; line-height: 1.6;">© 2026 INNOVAITION.<br>All rights
-            reserved.</p>
+          <p style="font-size: 0.85rem; color: #888; line-height: 1.6;">© 2026 INNOVAITION.<br>All rights reserved.</p>
         </div>
       </div>
     </div>
   </footer>
 
+  <!-- Deferred Script Chain (preserves exact execution order for GSAP, Three.js, D3 & main.js) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/floating-paths.js"></script>
+
   <!-- Deferred LeadConnector chat widget -->
   <script>
     (function () {
       function loadChat() {
         if (document.getElementById('leadconnector-widget')) return;
-        var s = document.createElement('script');
+        const s = document.createElement('script');
         s.id = 'leadconnector-widget';
         s.src = 'https://widgets.leadconnectorhq.com/loader.js';
         s.setAttribute('data-resources-url', 'https://widgets.leadconnectorhq.com/chat-widget/loader.js');
