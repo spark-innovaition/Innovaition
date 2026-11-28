@@ -1,0 +1,528 @@
+/* ==========================================================================
+   INNOVAITION — CONTACT PAGE STYLESHEET (css/contact.css)
+   Requires css/base.css loaded first.
+   Sections: Pastel Aurora Contact Hero, Split Quote/Supabase Form,
+   Split-Pane FAQ
+   ========================================================================== */
+
+/* Prevent double junction borders */
+.faq-sec .section-frame .sf-line.top {
+    display: none !important;
+}
+
+/* ===== 1. CONTACT HERO SECTION ===== */
+.contact-hero-sec {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 200px var(--layout-pad) 140px;
+    background-color: #ffffff;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+        url('../images/Hero section background.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.contact-hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 60%, rgba(255, 182, 255, 0.15), transparent 40%),
+        radial-gradient(circle at 30% 40%, rgba(0, 255, 255, 0.1), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(255, 235, 150, 0.15), transparent 40%);
+    filter: blur(40px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.contact-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.contact-hero-title-group {
+    margin: 0;
+    font-weight: inherit;
+}
+
+.contact-hero-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 11vw, 140px);
+    font-weight: 700;
+    line-height: 0.85;
+    color: #222;
+    letter-spacing: -0.03em;
+}
+
+.contact-hero-title.left {
+    text-align: left;
+}
+
+.contact-hero-title.right {
+    text-align: right;
+    margin-top: -10px;
+}
+
+/* ===== 2. CONTACT SPLIT GRID (QUOTE + SUPABASE FORM) ===== */
+.contact-split-sec {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: calc(100% - (var(--grid-edge) * 2));
+    margin: 0 var(--grid-edge);
+    position: relative;
+    z-index: 10;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.contact-split-left {
+    background: #ffffff;
+    color: #111;
+    padding: 60px 40px;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+}
+
+.contact-quote-block h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 1.8vw, 24px);
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+    max-width: 480px;
+}
+
+.contact-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-info-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: inline-block;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 8px;
+    width: max-content;
+}
+
+.contact-info-val {
+    font-size: 1.1rem;
+    color: #333;
+    line-height: 1.5;
+    max-width: 350px;
+}
+
+.contact-info-massive {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 2vw, 24px);
+    font-weight: 700;
+    color: #111;
+    text-transform: uppercase;
+    margin-top: 8px;
+    word-break: break-word;
+}
+
+.contact-info-time {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 4vw, 55px);
+    font-weight: 700;
+    color: #111;
+    line-height: 1;
+    margin-top: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Right Side (Dark Form) */
+.contact-split-right {
+    background: #0a0a0a;
+    color: #fff;
+    padding: 60px 40px;
+    width: 100%;
+}
+
+.contact-form-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.3rem, 2vw, 24px);
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.c-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.c-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+}
+
+.c-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.c-input-group label,
+.c-group-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ddd;
+}
+
+.c-input-group input,
+.c-input-group textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px 20px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.c-input-group input:focus,
+.c-input-group textarea:focus {
+    outline: none;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.c-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.c-radio-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.c-radio-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #aaa;
+    transition: all 0.3s;
+    background: transparent;
+}
+
+.c-radio-label input[type="radio"] {
+    width: auto;
+    margin: 0;
+    accent-color: #fff;
+}
+
+.c-radio-label:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.c-radio-label:has(input:checked) {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+.c-submit-btn {
+    width: 100%;
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: var(--font-body);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s, opacity 0.3s;
+    margin-top: 10px;
+}
+
+.c-submit-btn:hover {
+    background: #e5e5e5;
+}
+
+.c-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.form-status {
+    margin-top: 15px;
+    font-weight: 600;
+    display: none;
+}
+
+/* ===== 3. SPLIT-PANE FAQ SECTION ===== */
+.faq-sec {
+    position: relative;
+    padding: 120px 0 140px;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    z-index: 20;
+}
+
+.faq-container {
+    margin: 40px var(--grid-edge) 0;
+}
+
+.faq-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 65px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    padding-left: 40px;
+    margin: 40px 0 60px;
+    text-transform: uppercase;
+}
+
+.faq-split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    min-height: 480px;
+}
+
+.faq-row-header {
+    padding: 20px 40px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    text-transform: uppercase;
+}
+
+.faq-left {
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-question-item {
+    padding: 34px 40px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.faq-question-item.no-border {
+    border-bottom: none;
+}
+
+.faq-question-item:hover:not(.active) {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.faq-question-item.active {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+}
+
+/* Pure CSS geometric + / - icon (preserves <i> tag for main.js compatibility) */
+.faq-question-item i {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    font-style: normal;
+}
+
+.faq-question-item i::before,
+.faq-question-item i::after {
+    content: '';
+    position: absolute;
+    background-color: currentColor;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.faq-question-item i::before {
+    width: 14px;
+    height: 2px;
+}
+
+.faq-question-item i::after {
+    width: 2px;
+    height: 14px;
+}
+
+.faq-question-item.active i::after,
+.faq-question-item i.fa-minus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    opacity: 0;
+}
+
+.faq-right {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.faq-answer-display {
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+}
+
+.faq-answer-text {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease;
+    max-width: 480px;
+    text-align: center;
+}
+
+.faq-answer-text.active {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+}
+
+.faq-answer-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* ===== 4. CONTACT TABLET & MOBILE BREAKPOINTS ===== */
+@media (max-width: 1024px) {
+    .contact-split-sec {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-split-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-split-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .faq-left {
+        border-right: none;
+    }
+
+    .desktop-only {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-hero-sec {
+        min-height: auto;
+        padding: 110px 20px 32px;
+    }
+
+    .contact-hero-title {
+        font-size: clamp(3.5rem, 18vw, 5.5rem);
+        line-height: 1;
+        letter-spacing: -0.02em;
+    }
+
+    .contact-hero-title.right {
+        margin-top: -5px;
+    }
+
+    .contact-split-sec {
+        width: 100%;
+        margin: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .contact-split-left {
+        padding: 32px 20px 44px;
+        gap: 40px;
+    }
+
+    .contact-split-right {
+        padding: 44px 20px;
+    }
+
+    .c-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-sec {
+        padding: 110px 0 60px;
+    }
+
+    .faq-container {
+        margin-top: 0;
+    }
+
+    .faq-title {
+        font-size: clamp(2rem, 8.5vw, 2.8rem);
+        padding-left: 0;
+        text-align: center;
+        margin: 20px 0 30px;
+    }
+
+    .faq-question-item {
+        padding: 18px 20px;
+        font-size: 0.88rem;
+        line-height: 1.3;
+    }
+
+    .faq-right {
+        background-color: #f4f4f4;
+    }
+
+    .faq-answer-display {
+        padding: 28px 20px;
+    }
+
+    .faq-answer-text p {
+        font-size: 0.92rem;
+    }
+}
