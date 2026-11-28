@@ -1233,6 +1233,7 @@
       function loadSpline() {
         if (document.getElementById('spline-viewer-module')) return;
         const viewer = document.querySelector('spline-viewer');
+        const hero = document.querySelector('.hero');
         const s = document.createElement('script');
         s.type = 'module';
         s.id = 'spline-viewer-module';
@@ -1246,6 +1247,22 @@
         });
         document.head.appendChild(s);
         stripSplineLogo(viewer);
+
+        // Pause/hide Spline 3D WebGL canvas when hero scrolls out of view (prevents mobile scroll stutter)
+        if (viewer && hero && 'IntersectionObserver' in window) {
+          const splineObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                viewer.style.display = '';
+                viewer.style.visibility = 'visible';
+              } else {
+                viewer.style.visibility = 'hidden';
+                viewer.style.display = 'none';
+              }
+            });
+          }, { rootMargin: '100px 0px' });
+          splineObs.observe(hero);
+        }
       }
 
       function loadChat() {
