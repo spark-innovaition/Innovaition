@@ -1,60 +1,178 @@
 /* ==========================================================================
-   INNOVAITION — LEGAL PAGES STYLESHEET (css/legal.css)
-   Requires css/base.css loaded first.
+   INNOVAITION — AI LEGAL SUITE STYLESHEET (css/legal.css)
+   Requires css/base.css, css/header.css & css/footer.css loaded first.
    Shared across: cookie-policy.html, privacy-policy.html, terms.html
-   Sections: Pastel Aurora Legal Hero, Clean Document Typography
+   Unified Obsidian AI Command Theme + Single-Seam Grid + Zero HTML Edits
    ========================================================================== */
 
-body.legal-page,
-body.blog-page,
-body.privacy-policy {
-    background-color: #ffffff;
-    color: var(--text-dark);
+:root {
+    --ai-bg-deep: #06080d;
+    --ai-bg-panel: #0b0f17;
+    --ai-bg-card: #0f1520;
+    --ai-cyan: #38bdf8;
+    --ai-emerald: #10b981;
+    --ai-purple: #818cf8;
+    --ai-border: rgba(56, 189, 248, 0.18);
+    --ai-border-subtle: rgba(255, 255, 255, 0.08);
+    --ai-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* ===== 1. LEGAL / BLOG LIGHT HERO ===== */
+/* Force Obsidian AI Dark Mode across all Legal pages (even if body has .light-theme) */
+body.legal-page,
+body.privacy-policy,
+body.legal-page.light-theme,
+body.privacy-policy.light-theme,
+body:has(.legal-page-wrap),
+body:has(.policy-content) {
+    background-color: var(--ai-bg-deep) !important;
+    color: #ffffff !important;
+}
+
+/* Force shared AI Navbar into Dark Mode (dark-bg logo, cyan menu pill, white CTA) */
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)):not(.menu-locked) .navbar.ai-navbar:not(.scrolled) {
+    background: transparent !important;
+    border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)):not(.menu-locked) .navbar.ai-navbar.scrolled {
+    background: rgba(6, 8, 13, 0.92) !important;
+    border-bottom-color: rgba(56, 189, 248, 0.22) !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)):not(.menu-locked) .ai-navbar .logo-dark-bg {
+    display: block !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)):not(.menu-locked) .ai-navbar .logo-light-bg {
+    display: none !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)):not(.menu-locked) .ai-navbar .menu-btn {
+    background: rgba(15, 21, 32, 0.85) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+    color: #ffffff !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)):not(.menu-locked) .ai-navbar .menu-btn svg {
+    stroke: #38bdf8 !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)):not(.menu-locked) .ai-navbar .cta-pill {
+    background: #ffffff !important;
+    color: #0b0f17 !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)):not(.menu-locked) .ai-navbar .cta-pill-icon {
+    background: #0b0f17 !important;
+    color: #ffffff !important;
+}
+
+/* ===== 0. UNIFIED SINGLE-SEAM ARCHITECTURAL GRID ===== */
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .global-grid .grid-line,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame::before,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame::after,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame .sf-line.top,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame .sf-line.bottom,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame .sf-dia,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .contact-divider-wrap,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .horizontal-divider {
+    display: none !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame .sf-line.left,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame .sf-line.right {
+    display: block !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 1px !important;
+    background-color: rgba(56, 189, 248, 0.16) !important;
+    z-index: 200;
+    pointer-events: none;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) main>section {
+    position: relative;
+    z-index: 10 !important;
+    overflow: visible !important;
+    border-top: 1px solid var(--ai-border) !important;
+    border-bottom: none !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) main>section:first-child {
+    border-top: none !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) main>section:not(:first-child)::before,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) main>section:not(:first-child)::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 7px;
+    height: 7px;
+    background-color: #08111d;
+    border: 1px solid var(--ai-cyan);
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+    transform: rotate(45deg);
+    z-index: 250;
+    pointer-events: none;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) main>section:not(:first-child)::before {
+    left: calc(var(--grid-edge) - 3.5px);
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) main>section:not(:first-child)::after {
+    left: calc(100% - var(--grid-edge) - 3.5px);
+}
+
+/* ===== 1. LEGAL COMMAND HERO SECTION (ZERO BLUR FILTER LAG) ===== */
 .blog-hero-sec {
     position: relative;
-    padding: 180px var(--layout-pad) 120px;
-    background-color: #ffffff;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
-        url('../images/Hero section background.webp');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    padding: 156px var(--layout-pad) 84px;
+    background:
+        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 70%),
+        radial-gradient(circle at 80% 65%, rgba(16, 185, 129, 0.09) 0%, transparent 45%),
+        var(--ai-bg-deep) !important;
+    background-image:
+        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 70%),
+        radial-gradient(circle at 80% 65%, rgba(16, 185, 129, 0.09) 0%, transparent 45%) !important;
+    border-bottom: 1px solid var(--ai-border) !important;
     overflow: hidden;
     z-index: 10;
 }
 
-/* White bottom mask covers hero image below the 80px architectural floor line */
-.blog-hero-sec .section-frame::before {
-    display: none !important;
+/* Pure-CSS Neural Grid Matrix Overlay */
+.blog-hero-sec::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 95%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 95%);
 }
 
-.blog-hero-sec .section-frame::after {
-    background-color: #ffffff;
-}
-
-.blog-hero-sec .section-frame .sf-line.top,
-.blog-hero-sec .section-frame .sf-line.bottom {
-    display: block;
-    background-color: rgba(0, 0, 0, 0.15);
-}
-
-.blog-hero-sec .section-frame .sf-dia {
-    display: block;
-    background-color: #000000;
+/* Top Horizon Laser Beam */
+.blog-hero-sec::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(760px, 85vw);
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--ai-cyan) 50%, transparent 100%);
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.65);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .blog-hero-blur {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 20% 50%, rgba(255, 182, 255, 0.15), transparent 50%),
-        radial-gradient(circle at 80% 50%, rgba(0, 255, 255, 0.1), transparent 50%),
-        radial-gradient(circle at 50% 80%, rgba(255, 235, 150, 0.15), transparent 50%);
-    filter: blur(40px);
-    z-index: 1;
-    pointer-events: none;
+    display: none !important;
 }
 
 .blog-hero-content {
@@ -65,6 +183,22 @@ body.privacy-policy {
     margin: 0 auto;
 }
 
+/* Automatic Compliance Telemetry Eyebrow Tag */
+.blog-hero-content::before {
+    content: '// COMPLIANCE & GOVERNANCE DOCUMENTATION';
+    display: inline-block;
+    font-family: var(--ai-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--ai-cyan);
+    background: rgba(15, 21, 32, 0.9);
+    border: 1px solid var(--ai-border);
+    padding: 7px 15px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+}
+
 .blog-hero-title-group {
     margin: 0;
     font-weight: inherit;
@@ -73,11 +207,12 @@ body.privacy-policy {
 .blog-hero-title {
     display: block;
     font-family: var(--font-heading);
-    font-size: clamp(4.5rem, 13vw, 11rem);
+    font-size: clamp(3.2rem, 9.2vw, 118px);
     font-weight: 700;
-    line-height: 0.85;
-    color: #222222;
+    line-height: 0.92;
+    color: #ffffff;
     letter-spacing: -0.03em;
+    text-transform: uppercase;
 }
 
 .blog-hero-title.left {
@@ -86,50 +221,86 @@ body.privacy-policy {
 
 .blog-hero-title.right {
     text-align: right;
-    margin-top: -10px;
+    margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, var(--ai-cyan) 55%, var(--ai-emerald) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* ===== 2. LEGAL DOCUMENT CONTENT ===== */
+/* ===== 2. LEGAL DOCUMENT CONSOLE CONTAINER ===== */
 .legal-page-wrap,
 .policy-content {
-    max-width: 800px;
-    margin: 60px auto 120px;
-    padding: 0 24px;
-    color: #333333;
-    line-height: 1.8;
-    font-size: 1.05rem;
+    position: relative;
+    z-index: 10;
+    max-width: 860px;
+    margin: 72px auto 110px;
+    padding: 52px 56px;
+    background: linear-gradient(180deg, #101725 0%, #090d16 100%);
+    border: 1px solid var(--ai-border);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    color: #cbd5e1;
+    line-height: 1.78;
+    font-size: 1.03rem;
 }
 
 .legal-updated {
+    display: inline-block;
+    font-family: var(--ai-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ai-emerald);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
     margin-bottom: 32px;
-    color: #555555;
-    font-size: 0.95rem;
 }
 
 .legal-page-wrap h2,
 .policy-content h2 {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: clamp(1.35rem, 2vw, 1.6rem);
     font-weight: 700;
-    color: #000000;
+    color: #ffffff;
     margin-top: 44px;
     margin-bottom: 16px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ai-border-subtle);
     line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+}
+
+.legal-page-wrap h2:first-of-type,
+.policy-content h2:first-of-type {
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: none;
 }
 
 .legal-page-wrap h3,
 .policy-content h3 {
     font-family: var(--font-heading);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--ai-cyan);
     margin-top: 28px;
     margin-bottom: 12px;
 }
 
 .legal-page-wrap p,
 .policy-content p {
+    color: #cbd5e1;
     margin-bottom: 20px;
+}
+
+.legal-page-wrap strong,
+.policy-content strong {
+    color: #ffffff;
+    font-weight: 600;
 }
 
 .legal-page-wrap ul,
@@ -138,6 +309,7 @@ body.privacy-policy {
 .policy-content ol {
     margin-bottom: 24px;
     padding-left: 22px;
+    color: #cbd5e1;
 }
 
 .legal-page-wrap li,
@@ -145,56 +317,111 @@ body.privacy-policy {
     margin-bottom: 10px;
 }
 
+.legal-page-wrap li::marker,
+.policy-content li::marker {
+    color: var(--ai-cyan);
+}
+
 .legal-page-wrap a,
 .policy-content a {
-    color: #000000;
+    color: var(--ai-cyan);
     font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+    transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .legal-page-wrap a:hover,
 .policy-content a:hover {
-    opacity: 0.7;
+    color: #7dd3fc;
+    border-bottom-color: #7dd3fc;
 }
 
-#paper-shader-canvas {
-    position: absolute;
-    inset: 0;
+/* ===== 3. BOTTOM CONTACT SECTION OVERRIDE (IF PRESENT ON LEGAL PAGES) ===== */
+#paper-shader-canvas,
+.canvas-mobile-bg {
+    display: none !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .contact-section {
+    background-color: var(--ai-bg-panel) !important;
+    padding: 110px var(--layout-pad);
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .contact-form-wrap {
+    background: linear-gradient(180deg, #101726 0%, #080c14 100%) !important;
+    border: 1px solid var(--ai-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 36px 38px 40px !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .contact-form-wrap .input-group input,
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .contact-form-wrap .input-group textarea {
+    background: rgba(6, 8, 13, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    padding: 13px 15px !important;
+    color: #ffffff !important;
+}
+
+body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .contact-form-wrap .submit-btn {
     width: 100%;
-    height: 100%;
-    z-index: 0;
-    background: #0a0a0a;
-    pointer-events: none;
+    border-radius: 8px !important;
+    background: linear-gradient(90deg, var(--ai-cyan) 0%, #22d3ee 100%) !important;
+    color: #030712 !important;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    border: none !important;
 }
 
-/* ===== 3. MOBILE BREAKPOINTS ===== */
+/* ===== 4. MOBILE BREAKPOINTS ===== */
 @media (max-width: 768px) {
+
+    body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) main>section::before,
+    body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) main>section::after,
+    body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame .sf-line.left,
+    body:is(.legal-page, .privacy-policy, :has(.legal-page-wrap), :has(.policy-content)) .section-frame .sf-line.right {
+        display: none !important;
+    }
+
     .blog-hero-sec {
         min-height: auto;
-        padding: 120px 20px 40px;
+        padding: 112px 20px 48px;
+    }
+
+    .blog-hero-content::before {
+        font-size: 0.56rem;
+        letter-spacing: 0.11em;
+        padding: 6px 12px;
+        margin-bottom: 20px;
     }
 
     .blog-hero-title {
-        font-size: clamp(3.4rem, 16vw, 5.2rem);
-        line-height: 0.95;
+        font-size: clamp(2.5rem, 12.5vw, 4.4rem);
+        line-height: 0.96;
         letter-spacing: -0.02em;
     }
 
     .blog-hero-title.right {
-        margin-top: -4px;
+        margin-top: 4px;
     }
 
     .legal-page-wrap,
     .policy-content {
-        margin: 48px auto 80px;
-        padding: 0 20px;
-        font-size: 1rem;
+        margin: 36px 16px 72px;
+        padding: 28px 22px;
+        font-size: 0.96rem;
+        border-radius: 14px;
     }
 
     .legal-page-wrap h2,
     .policy-content h2 {
-        font-size: 1.35rem;
-        margin-top: 36px;
+        font-size: 1.25rem;
+        margin-top: 32px;
+        padding-top: 22px;
     }
 }

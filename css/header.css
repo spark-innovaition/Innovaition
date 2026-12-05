@@ -1,0 +1,558 @@
+/* ==========================================================================
+   INNOVAITION — SHARED AI COMMAND HEADER & MENU OVERLAY (css/header.css)
+   High-Visibility Logo (72px) + Balanced Menu Pill + Ultrawide Alignment
+   ========================================================================== */
+
+/* ===== 1. TOP NAVBAR ===== */
+.navbar.ai-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 104px;
+    padding: 0 var(--layout-pad);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    z-index: 1500;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.3s ease, border-color 0.3s ease, height 0.3s ease;
+}
+
+.navbar.ai-navbar.scrolled {
+    height: 86px;
+    background: rgba(6, 8, 13, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(56, 189, 248, 0.22);
+}
+
+/* Automatic contrast swap for Light-Theme pages when closed */
+body.light-theme:not(.menu-locked) .navbar.ai-navbar:not(.scrolled) {
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme:not(.menu-locked) .navbar.ai-navbar.scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+}
+
+/* Dual-theme logo swap (Scaled Up to 72px) */
+.ai-navbar .logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.ai-navbar .logo-img {
+    height: 72px !important;
+    width: auto !important;
+    max-width: 340px !important;
+    object-fit: contain;
+    display: block;
+    transition: height 0.3s ease, transform 0.3s ease;
+}
+
+.navbar.ai-navbar.scrolled .logo-img {
+    height: 58px !important;
+}
+
+.ai-navbar .logo-light-bg {
+    display: none !important;
+}
+
+body.light-theme:not(.menu-locked) .ai-navbar .logo-dark-bg {
+    display: none !important;
+}
+
+body.light-theme:not(.menu-locked) .ai-navbar .logo-light-bg {
+    display: block !important;
+}
+
+/* Left Menu Trigger Button */
+.ai-navbar .nav-left {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+}
+
+.ai-navbar .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: rgba(15, 21, 32, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    color: #ffffff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ai-navbar .menu-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: #38bdf8;
+    transition: transform 0.25s ease;
+}
+
+.ai-navbar .menu-btn:hover,
+.ai-navbar .menu-btn.is-open {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.24);
+}
+
+body.light-theme:not(.menu-locked) .ai-navbar .menu-btn {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.18);
+    color: #0b0f17;
+    box-shadow: none;
+}
+
+body.light-theme:not(.menu-locked) .ai-navbar .menu-btn svg {
+    stroke: #0b0f17;
+}
+
+body.light-theme:not(.menu-locked) .ai-navbar .menu-btn:hover {
+    border-color: #000000;
+    background: #f4f4f5;
+}
+
+/* Right CTA Pill */
+.ai-navbar .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-self: end;
+}
+
+body.light-theme:not(.menu-locked) .ai-navbar .cta-pill {
+    background: #0b0f17;
+    color: #ffffff;
+}
+
+body.light-theme:not(.menu-locked) .ai-navbar .cta-pill-icon {
+    background: #ffffff;
+    color: #0b0f17;
+}
+
+/* ===== 2. FULL-SCREEN AI COMMAND MENU OVERLAY ===== */
+.menu-overlay.ai-menu-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    background-color: #06080d !important;
+    color: #ffffff !important;
+    z-index: 1400;
+    padding-top: 104px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow-y: auto;
+    border-top: none;
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+}
+
+.menu-overlay.ai-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Subtle Neural Grid Backdrop inside Menu */
+.ai-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Full-bleed top border + aligned 1400px container matching navbar edges */
+.ai-menu-overlay::before {
+    content: '';
+    position: fixed;
+    top: 104px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(56, 189, 248, 0.18);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.ai-menu-overlay .menu-grid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: calc(100dvh - 104px);
+    padding: 0 var(--layout-pad);
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    max-width: none;
+    margin: 0;
+}
+
+/* Left Navigation Links Column */
+.ai-menu-overlay .menu-col-left {
+    padding: 56px 64px 56px 0 !important;
+    border-right: 1px solid rgba(56, 189, 248, 0.16) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+.ai-menu-overlay .menu-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.ai-menu-overlay .menu-nav-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ai-menu-overlay .menu-nav-item:first-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ai-menu-overlay .menu-nav-item a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 8px;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    white-space: nowrap;
+    transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.ai-menu-overlay .menu-nav-left-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.ai-menu-overlay .menu-idx {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #38bdf8;
+    opacity: 0.85;
+}
+
+.ai-menu-overlay .menu-nav-item a svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: #64748b;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.ai-menu-overlay .menu-nav-item a:hover {
+    color: #ffffff;
+    padding-left: 16px;
+}
+
+.ai-menu-overlay .menu-nav-item a:hover svg {
+    color: #38bdf8;
+    transform: translate(4px, -4px);
+}
+
+/* Right Telemetry & Direct Access Column */
+.ai-menu-overlay .menu-col-right {
+    padding: 56px 0 56px 64px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 44px;
+}
+
+.ai-menu-overlay .menu-info-top {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: 100%;
+}
+
+.ai-menu-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 7px 14px;
+    margin-bottom: 22px;
+    border-radius: 999px;
+    background: rgba(15, 21, 32, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #e2e8f0;
+    white-space: nowrap;
+}
+
+.ai-menu-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    flex-shrink: 0;
+}
+
+.ai-menu-overlay .menu-vision-text {
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2vw, 1.95rem);
+    font-weight: 600;
+    line-height: 1.32;
+    color: #ffffff;
+    max-width: 460px;
+    margin: 0 0 22px 0 !important;
+}
+
+.ai-menu-overlay .menu-globe-widget {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px;
+    width: fit-content;
+    padding: 9px 15px;
+    border-radius: 8px;
+    background: rgba(15, 21, 32, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #38bdf8;
+    white-space: nowrap;
+}
+
+.ai-menu-overlay .menu-globe-widget svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Quick Industry Ecosystem Chips */
+.ai-menu-ecosystems {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ai-menu-eco-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    background: rgba(15, 21, 32, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.ai-menu-eco-chip:hover {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    color: #ffffff;
+}
+
+/* Bottom Contact + Socials Block */
+.ai-menu-overlay .menu-info-bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+}
+
+.ai-menu-overlay .menu-contact-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 28px;
+}
+
+.ai-menu-overlay .meta-label {
+    display: inline-block;
+    border: none !important;
+    padding: 0 !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.ai-menu-overlay .location-block p,
+.ai-menu-overlay .contact-block p {
+    font-size: 0.96rem;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+.ai-menu-overlay .menu-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #10b981;
+    font-variant-numeric: tabular-nums;
+}
+
+.ai-menu-overlay .menu-email {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+    padding-bottom: 2px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.ai-menu-overlay .menu-email:hover {
+    color: #38bdf8;
+    border-bottom-color: #38bdf8;
+}
+
+.ai-menu-overlay .menu-social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ai-menu-overlay .menu-social-row a {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.ai-menu-overlay .menu-social-row a svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+.ai-menu-overlay .menu-social-row a:hover {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ===== 3. TABLET & 60FPS MOBILE BREAKPOINTS ===== */
+@media (max-width: 1120px) {
+    .ai-menu-overlay .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-menu-overlay .menu-col-left {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+        padding: 36px 0 !important;
+    }
+
+    .ai-menu-overlay .menu-col-right {
+        padding: 36px 0 52px !important;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .navbar.ai-navbar,
+    .navbar.ai-navbar.scrolled {
+        height: 80px;
+        padding: 0 16px;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .navbar.ai-navbar.scrolled {
+        background: #06080d;
+    }
+
+    .ai-navbar .logo-img,
+    .navbar.ai-navbar.scrolled .logo-img {
+        height: 50px !important;
+        max-width: 200px !important;
+    }
+
+    .ai-navbar .menu-btn {
+        padding: 9px 15px;
+        font-size: 0.74rem;
+        gap: 8px;
+    }
+
+    .ai-navbar .menu-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .menu-overlay.ai-menu-overlay {
+        padding-top: 80px;
+    }
+
+    .ai-menu-overlay::before {
+        top: 80px;
+    }
+
+    .ai-menu-overlay .menu-grid {
+        padding: 0 20px;
+    }
+
+    .ai-menu-overlay .menu-col-left {
+        padding: 24px 0 !important;
+    }
+
+    .ai-menu-overlay .menu-nav-item a {
+        padding: 16px 4px;
+        font-size: 1.38rem;
+        white-space: normal;
+    }
+
+    .ai-menu-overlay .menu-col-right {
+        padding: 28px 0 44px !important;
+        gap: 28px;
+    }
+
+    .ai-menu-overlay .menu-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

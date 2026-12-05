@@ -1,41 +1,193 @@
 /* ==========================================================================
-   INNOVAITION — CONTACT PAGE STYLESHEET (css/contact.css)
-   Requires css/base.css loaded first.
-   Sections: Pastel Aurora Contact Hero, Split Quote/Supabase Form,
-   Split-Pane FAQ
+   INNOVAITION — AI DISPATCH CONTACT STYLESHEET (css/contact.css)
+   Requires css/base.css, css/header.css & css/footer.css loaded first.
+   Unified Obsidian AI Command Theme + Single-Seam Grid + Supabase Terminal
    ========================================================================== */
 
-/* Prevent double junction borders */
-.faq-sec .section-frame .sf-line.top {
+:root {
+    --ai-bg-deep: #06080d;
+    --ai-bg-panel: #0b0f17;
+    --ai-bg-card: #0f1520;
+    --ai-cyan: #38bdf8;
+    --ai-emerald: #10b981;
+    --ai-purple: #818cf8;
+    --ai-border: rgba(56, 189, 248, 0.18);
+    --ai-border-subtle: rgba(255, 255, 255, 0.08);
+    --ai-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body.ai-contact {
+    background-color: var(--ai-bg-deep);
+    color: var(--text-white);
+}
+
+/* ===== 0. UNIFIED SINGLE-SEAM ARCHITECTURAL GRID ===== */
+body.ai-contact .global-grid .grid-line,
+body.ai-contact .section-frame::before,
+body.ai-contact .section-frame::after,
+body.ai-contact .section-frame .sf-line.top,
+body.ai-contact .section-frame .sf-line.bottom,
+body.ai-contact .section-frame .sf-dia,
+body.ai-contact .horizontal-divider {
     display: none !important;
 }
 
-/* ===== 1. CONTACT HERO SECTION ===== */
+body.ai-contact .section-frame .sf-line.left,
+body.ai-contact .section-frame .sf-line.right {
+    display: block !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 1px !important;
+    background-color: rgba(56, 189, 248, 0.16) !important;
+    z-index: 200;
+    pointer-events: none;
+}
+
+body.ai-contact main>section {
+    position: relative;
+    z-index: 10 !important;
+    overflow: visible !important;
+    border-top: 1px solid var(--ai-border) !important;
+    border-bottom: none !important;
+}
+
+body.ai-contact main>section:first-child {
+    border-top: none !important;
+}
+
+body.ai-contact main>section:not(:first-child)::before,
+body.ai-contact main>section:not(:first-child)::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 7px;
+    height: 7px;
+    background-color: #08111d;
+    border: 1px solid var(--ai-cyan);
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+    transform: rotate(45deg);
+    z-index: 250;
+    pointer-events: none;
+}
+
+body.ai-contact main>section:not(:first-child)::before {
+    left: calc(var(--grid-edge) - 3.5px);
+}
+
+body.ai-contact main>section:not(:first-child)::after {
+    left: calc(100% - var(--grid-edge) - 3.5px);
+}
+
+/* Shared AI Telemetry Accents */
+.ai-mono-tag {
+    display: inline-block;
+    font-family: var(--ai-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ai-cyan);
+    margin-bottom: 14px;
+}
+
+.ai-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 15px;
+    background: rgba(15, 21, 32, 0.9);
+    border: 1px solid var(--ai-border);
+    border-radius: 999px;
+    font-family: var(--ai-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #e2e8f0;
+}
+
+.ai-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--ai-emerald);
+    box-shadow: 0 0 12px var(--ai-emerald);
+    flex-shrink: 0;
+}
+
+.ai-chip {
+    font-family: var(--ai-mono);
+    font-size: 0.7rem;
+    color: #e2e8f0;
+    background: rgba(15, 21, 32, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 6px;
+    padding: 5px 10px;
+}
+
+.ai-chip b {
+    color: var(--ai-cyan);
+    margin-right: 4px;
+}
+
+.ai-gradient-title {
+    background: linear-gradient(90deg, #ffffff 0%, var(--ai-cyan) 55%, var(--ai-emerald) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ===== 1. AI DISPATCH HERO SECTION ===== */
 .contact-hero-sec {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 200px var(--layout-pad) 140px;
-    background-color: #ffffff;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
-        url('../images/Hero section background.webp');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    overflow: hidden;
-    z-index: 10;
+    padding: 156px var(--layout-pad) 84px;
+    background:
+        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 70%),
+        radial-gradient(circle at 80% 65%, rgba(16, 185, 129, 0.09) 0%, transparent 45%),
+        var(--ai-bg-deep);
 }
 
-.contact-hero-bg {
+.contact-ai-backdrop {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 70% 60%, rgba(255, 182, 255, 0.15), transparent 40%),
-        radial-gradient(circle at 30% 40%, rgba(0, 255, 255, 0.1), transparent 40%),
-        radial-gradient(circle at 50% 80%, rgba(255, 235, 150, 0.15), transparent 40%);
-    filter: blur(40px);
-    z-index: 1;
+    overflow: hidden;
     pointer-events: none;
+    z-index: 0;
+}
+
+.contact-ai-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 95%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 95%);
+}
+
+.contact-hero-beam {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(760px, 85vw);
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--ai-cyan) 50%, transparent 100%);
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.65);
+}
+
+.contact-ai-orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 560px;
+    height: 560px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
 }
 
 .contact-hero-content {
@@ -46,19 +198,34 @@
     margin: 0 auto;
 }
 
+.contact-hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.contact-hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .contact-hero-title-group {
     margin: 0;
-    font-weight: inherit;
 }
 
 .contact-hero-title {
     display: block;
     font-family: var(--font-heading);
-    font-size: clamp(3.5rem, 11vw, 140px);
+    font-size: clamp(3.2rem, 9.2vw, 122px);
     font-weight: 700;
-    line-height: 0.85;
-    color: #222;
+    line-height: 0.92;
+    color: #ffffff;
     letter-spacing: -0.03em;
+    text-transform: uppercase;
 }
 
 .contact-hero-title.left {
@@ -67,147 +234,295 @@
 
 .contact-hero-title.right {
     text-align: right;
-    margin-top: -10px;
+    margin-top: 6px;
 }
 
-/* ===== 2. CONTACT SPLIT GRID (QUOTE + SUPABASE FORM) ===== */
+/* ===== 2. SPLIT TELEMETRY + SUPABASE INTAKE CONSOLE ===== */
+.contact-split-wrap {
+    padding: 96px 0 110px;
+    background-color: var(--ai-bg-panel);
+}
+
 .contact-split-sec {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 28px;
     width: calc(100% - (var(--grid-edge) * 2));
     margin: 0 var(--grid-edge);
-    position: relative;
-    z-index: 10;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 0 32px;
+    align-items: start;
 }
 
+/* Left Column: Engineering Telemetry */
 .contact-split-left {
-    background: #ffffff;
-    color: #111;
-    padding: 60px 40px;
-    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    background: linear-gradient(180deg, #101725 0%, #090d16 100%);
+    border: 1px solid var(--ai-border-subtle);
+    border-radius: 18px;
+    padding: 44px 38px;
     display: flex;
     flex-direction: column;
-    gap: 56px;
+    gap: 38px;
 }
 
 .contact-quote-block h2 {
     font-family: var(--font-heading);
-    font-size: clamp(1.2rem, 1.8vw, 24px);
+    font-size: clamp(1.2rem, 1.65vw, 22px);
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.42;
+    color: #ffffff;
     text-transform: uppercase;
-    max-width: 480px;
+}
+
+.contact-info-label {
+    font-family: var(--ai-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ai-cyan);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: inline-block;
+}
+
+.contact-protocol-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-protocol-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.94rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.contact-protocol-list li svg {
+    color: var(--ai-emerald);
+    margin-top: 3px;
+    flex-shrink: 0;
 }
 
 .contact-info-block {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ai-border-subtle);
 }
 
-.contact-info-label {
-    font-size: 0.7rem;
+.contact-phone-link {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
     font-weight: 700;
-    color: #888;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    display: inline-block;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    padding-bottom: 8px;
-    width: max-content;
+    color: #e2e8f0;
+    transition: color 0.25s ease;
+}
+
+.contact-phone-link:hover {
+    color: var(--ai-cyan);
 }
 
 .contact-info-val {
-    font-size: 1.1rem;
-    color: #333;
+    font-size: 1rem;
+    color: #cbd5e1;
     line-height: 1.5;
-    max-width: 350px;
+}
+
+.contact-info-val strong {
+    color: #ffffff;
+}
+
+.contact-info-sub {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.5;
 }
 
 .contact-info-massive {
     font-family: var(--font-heading);
-    font-size: clamp(1.2rem, 2vw, 24px);
+    font-size: clamp(1.15rem, 1.75vw, 22px);
     font-weight: 700;
-    color: #111;
+    color: var(--ai-cyan);
     text-transform: uppercase;
-    margin-top: 8px;
+    margin-top: 4px;
     word-break: break-word;
+    transition: color 0.25s ease;
+}
+
+.contact-info-massive:hover {
+    color: #7dd3fc;
+}
+
+.contact-hq-card {
+    background: rgba(6, 8, 13, 0.65);
+    border: 1px solid var(--ai-border-subtle);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.hq-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.hq-clock-row {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ai-border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.hq-tz-label {
+    font-family: var(--ai-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: #64748b;
 }
 
 .contact-info-time {
-    font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 4vw, 55px);
+    font-family: var(--ai-mono);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
     font-weight: 700;
-    color: #111;
+    color: var(--ai-emerald);
     line-height: 1;
-    margin-top: 20px;
     font-variant-numeric: tabular-nums;
 }
 
-/* Right Side (Dark Form) */
+/* Right Column: Supabase Edge Terminal Form */
 .contact-split-right {
-    background: #0a0a0a;
-    color: #fff;
-    padding: 60px 40px;
+    background: linear-gradient(180deg, #101726 0%, #080c14 100%);
+    border: 1px solid var(--ai-border);
+    border-radius: 18px;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
     width: 100%;
+}
+
+.ai-console-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--ai-border-subtle);
+}
+
+.ai-console-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.ai-console-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.ai-console-dots span:first-child {
+    background: #ef4444;
+}
+
+.ai-console-dots span:nth-child(2) {
+    background: #f59e0b;
+}
+
+.ai-console-dots span:last-child {
+    background: var(--ai-emerald);
+}
+
+.ai-console-title {
+    font-family: var(--ai-mono);
+    font-size: 0.68rem;
+    color: #94a3b8;
+}
+
+.ai-live-pill {
+    font-family: var(--ai-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--ai-emerald);
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.contact-terminal-body {
+    padding: 40px 38px 44px;
 }
 
 .contact-form-heading {
     font-family: var(--font-heading);
-    font-size: clamp(1.3rem, 2vw, 24px);
+    font-size: clamp(1.3rem, 1.9vw, 24px);
     font-weight: 700;
-    margin-bottom: 40px;
+    color: #ffffff;
+    margin-bottom: 30px;
     text-transform: uppercase;
 }
 
 .c-form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 22px;
     width: 100%;
 }
 
 .c-form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: 20px;
     width: 100%;
 }
 
 .c-input-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
 }
 
 .c-input-group label,
 .c-group-label {
-    font-size: 0.9rem;
+    font-family: var(--ai-mono);
+    font-size: 0.72rem;
     font-weight: 600;
-    color: #ddd;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
 }
 
 .c-input-group input,
 .c-input-group textarea {
     width: 100%;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(6, 8, 13, 0.78);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 16px 20px;
-    color: #fff;
+    padding: 14px 16px;
+    color: #ffffff;
     font-family: var(--font-body);
-    font-size: 1rem;
-    border-radius: 4px;
-    transition: border-color 0.3s, background 0.3s;
+    font-size: 0.96rem;
+    border-radius: 8px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.c-input-group input::placeholder,
+.c-input-group textarea::placeholder {
+    color: #64748b;
 }
 
 .c-input-group input:focus,
 .c-input-group textarea:focus {
     outline: none;
-    border-color: #fff;
-    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--ai-cyan);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
 }
 
 .c-fieldset {
@@ -217,134 +532,147 @@
 }
 
 .c-radio-group {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
     width: 100%;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .c-radio-label {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 20px;
+    padding: 12px 16px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 500;
-    color: #aaa;
-    transition: all 0.3s;
-    background: transparent;
+    color: #cbd5e1;
+    background: rgba(6, 8, 13, 0.6);
+    transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
 .c-radio-label input[type="radio"] {
     width: auto;
     margin: 0;
-    accent-color: #fff;
+    accent-color: var(--ai-cyan);
 }
 
 .c-radio-label:hover {
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #fff;
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #ffffff;
 }
 
 .c-radio-label:has(input:checked) {
-    border-color: #fff;
-    background: rgba(255, 255, 255, 0.05);
-    color: #fff;
+    border-color: var(--ai-cyan);
+    background: rgba(56, 189, 248, 0.12);
+    color: #ffffff;
 }
 
 .c-submit-btn {
     width: 100%;
-    background: #fff;
-    color: #000;
+    background: linear-gradient(90deg, var(--ai-cyan) 0%, #22d3ee 100%);
+    color: #030712;
     border: none;
-    padding: 20px;
-    font-size: 1.05rem;
+    padding: 17px 24px;
+    font-size: 0.96rem;
     font-weight: 700;
-    font-family: var(--font-body);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    border-radius: 4px;
-    transition: background 0.3s, opacity 0.3s;
-    margin-top: 10px;
+    border-radius: 8px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    margin-top: 6px;
 }
 
 .c-submit-btn:hover {
-    background: #e5e5e5;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(56, 189, 248, 0.35);
 }
 
 .c-submit-btn:disabled {
     opacity: 0.65;
     cursor: not-allowed;
+    transform: none;
 }
 
 .form-status {
-    margin-top: 15px;
+    margin-top: 8px;
+    font-family: var(--ai-mono);
+    font-size: 0.8rem;
     font-weight: 600;
     display: none;
 }
 
-/* ===== 3. SPLIT-PANE FAQ SECTION ===== */
+/* ===== 3. SPLIT-PANE FAQ CONSOLE (DARK AI) ===== */
 .faq-sec {
-    position: relative;
-    padding: 120px 0 140px;
-    background-color: #ffffff;
-    color: var(--text-dark);
-    z-index: 20;
+    padding: 110px 0;
+    background-color: var(--ai-bg-deep);
+    color: var(--text-white);
 }
 
 .faq-container {
-    margin: 40px var(--grid-edge) 0;
+    margin: 0 var(--grid-edge);
+    padding: 0 32px;
+}
+
+.faq-header-wrap {
+    margin-bottom: 48px;
 }
 
 .faq-title {
     font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 5vw, 65px);
+    font-size: clamp(2.2rem, 4.2vw, 56px);
     font-weight: 700;
-    line-height: 1.05;
+    line-height: 1.06;
     letter-spacing: -0.02em;
-    padding-left: 40px;
-    margin: 40px 0 60px;
     text-transform: uppercase;
+    color: #ffffff;
 }
 
 .faq-split-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    border-top: 1px solid rgba(0, 0, 0, 0.15);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
-    min-height: 480px;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: linear-gradient(180deg, #101725 0%, #090d16 100%);
+    border: 1px solid var(--ai-border);
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 440px;
 }
 
 .faq-row-header {
-    padding: 20px 40px;
-    font-size: 0.75rem;
+    padding: 16px 32px;
+    font-family: var(--ai-mono);
+    font-size: 0.68rem;
     font-weight: 700;
-    color: #888;
-    letter-spacing: 0.05em;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    color: var(--ai-cyan);
+    letter-spacing: 0.12em;
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid var(--ai-border-subtle);
     text-transform: uppercase;
 }
 
 .faq-left {
-    border-right: 1px solid rgba(0, 0, 0, 0.15);
+    border-right: 1px solid var(--ai-border-subtle);
     display: flex;
     flex-direction: column;
 }
 
 .faq-question-item {
-    padding: 34px 40px;
-    font-size: 1.05rem;
-    font-weight: 700;
+    padding: 28px 32px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #cbd5e1;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid var(--ai-border-subtle);
     cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .faq-question-item.no-border {
@@ -352,21 +680,23 @@
 }
 
 .faq-question-item:hover:not(.active) {
-    background-color: rgba(0, 0, 0, 0.02);
+    background-color: rgba(56, 189, 248, 0.05);
+    color: #ffffff;
 }
 
 .faq-question-item.active {
-    background-color: var(--bg-dark);
-    color: var(--text-white);
+    background: rgba(56, 189, 248, 0.12);
+    color: #ffffff;
+    border-left: 3px solid var(--ai-cyan);
 }
 
-/* Pure CSS geometric + / - icon (preserves <i> tag for main.js compatibility) */
 .faq-question-item i {
     position: relative;
     width: 14px;
     height: 14px;
     flex-shrink: 0;
     font-style: normal;
+    color: var(--ai-cyan);
 }
 
 .faq-question-item i::before,
@@ -399,7 +729,7 @@
 .faq-right {
     display: flex;
     flex-direction: column;
-    background-color: #ffffff;
+    background: rgba(6, 8, 13, 0.55);
 }
 
 .faq-answer-display {
@@ -408,16 +738,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 60px;
+    padding: 48px;
 }
 
 .faq-answer-text {
     position: absolute;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.4s ease;
-    max-width: 480px;
-    text-align: center;
+    transition: opacity 0.35s ease;
+    max-width: 460px;
 }
 
 .faq-answer-text.active {
@@ -427,29 +756,22 @@
 }
 
 .faq-answer-text p {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: #333;
+    font-size: 1.06rem;
+    line-height: 1.68;
+    color: #e2e8f0;
 }
 
-/* ===== 4. CONTACT TABLET & MOBILE BREAKPOINTS ===== */
-@media (max-width: 1024px) {
-    .contact-split-sec {
-        grid-template-columns: 1fr;
-    }
+/* ===== 4. TABLET & 60FPS MOBILE BREAKPOINTS ===== */
+@media (max-width: 1080px) {
 
-    .contact-split-left {
-        border-right: none;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
+    .contact-split-sec,
     .faq-split-layout {
         grid-template-columns: 1fr;
-        min-height: auto;
     }
 
     .faq-left {
         border-right: none;
+        border-bottom: 1px solid var(--ai-border-subtle);
     }
 
     .desktop-only {
@@ -458,64 +780,72 @@
 }
 
 @media (max-width: 768px) {
+
+    body.ai-contact main>section::before,
+    body.ai-contact main>section::after,
+    body.ai-contact .section-frame .sf-line.left,
+    body.ai-contact .section-frame .sf-line.right {
+        display: none !important;
+    }
+
     .contact-hero-sec {
-        min-height: auto;
-        padding: 110px 20px 32px;
+        padding: 112px 20px 48px;
+    }
+
+    .ai-status-badge {
+        font-size: 0.58rem;
+        letter-spacing: 0.11em;
+        padding: 6px 12px;
+    }
+
+    .contact-hero-meta {
+        margin-bottom: 24px;
     }
 
     .contact-hero-title {
-        font-size: clamp(3.5rem, 18vw, 5.5rem);
-        line-height: 1;
-        letter-spacing: -0.02em;
+        font-size: clamp(2.4rem, 11.5vw, 4.2rem);
+        line-height: 0.98;
     }
 
-    .contact-hero-title.right {
-        margin-top: -5px;
+    .contact-split-wrap,
+    .faq-sec {
+        padding: 64px 0;
     }
 
     .contact-split-sec {
         width: 100%;
         margin: 0;
-        border-left: none;
-        border-right: none;
+        padding: 0 20px;
+        gap: 20px;
     }
 
     .contact-split-left {
-        padding: 32px 20px 44px;
-        gap: 40px;
+        padding: 28px 20px;
+        gap: 28px;
     }
 
-    .contact-split-right {
-        padding: 44px 20px;
+    .contact-terminal-body {
+        padding: 26px 20px 30px;
     }
 
-    .c-form-row {
+    .c-form-row,
+    .c-radio-group {
         grid-template-columns: 1fr;
     }
 
-    .faq-sec {
-        padding: 110px 0 60px;
+    .hq-clock-row {
+        flex-direction: column;
+        gap: 6px;
     }
 
     .faq-container {
-        margin-top: 0;
-    }
-
-    .faq-title {
-        font-size: clamp(2rem, 8.5vw, 2.8rem);
-        padding-left: 0;
-        text-align: center;
-        margin: 20px 0 30px;
+        margin: 0;
+        padding: 0 20px;
     }
 
     .faq-question-item {
-        padding: 18px 20px;
+        padding: 20px;
         font-size: 0.88rem;
-        line-height: 1.3;
-    }
-
-    .faq-right {
-        background-color: #f4f4f4;
     }
 
     .faq-answer-display {
@@ -523,6 +853,6 @@
     }
 
     .faq-answer-text p {
-        font-size: 0.92rem;
+        font-size: 0.95rem;
     }
 }

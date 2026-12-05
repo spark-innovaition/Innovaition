@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -15,13 +15,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="p:domain_verify" content="30fd42789d47180ed36a83ac09399087">
 
-  <title>Industries — Innovaition Local Business Automation</title>
+  <title>Industries — Innovaition AI Business Automation</title>
   <meta name="description"
     content="Industry-specific AI automation ecosystems for Clinics & MedSpas (JaneApp), Salons & Barbers (Fresha/Square), and Home Services (Jobber).">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Industries — Innovaition Local Business Automation">
+  <meta property="og:title" content="Industries — Innovaition AI Business Automation">
   <meta property="og:description"
     content="Tailored CRM and AI automation built for Clinics, Salons, and Home Services. Capture every lead and sync your POS to QuickBooks with transparent pricing.">
   <meta property="og:image" content="images/new images/Luminous Swirl Art.webp">
@@ -35,25 +35,16 @@
 
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-  <!-- Modular Stylesheets: Shared Base + Industries Page -->
+  <!-- Modular Stylesheets: Shared Base + Footer + Industries Suite -->
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/industries.css">
 </head>
 
-<body class="pricing-page dark-theme">
-  <!-- Inline SVG Sprite + Liquid Glass Filter -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="position: absolute; width: 0; height: 0; visibility: hidden;"
-    aria-hidden="true">
-    <defs>
-      <filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence" />
-        <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B"
-          result="displaced" />
-        <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
-        <feComposite in="finalBlur" in2="finalBlur" operator="over" />
-      </filter>
-    </defs>
+<body class="pricing-page dark-theme ai-industries">
+  <!-- Inline SVG Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
     <symbol id="i-bars" viewBox="0 0 24 24">
       <path d="M3 6h18M3 12h18M3 18h18" />
     </symbol>
@@ -114,146 +105,245 @@
     <div class="grid-line right"></div>
   </div>
 
-  <nav class="navbar" aria-label="Primary">
+  <nav class="navbar ai-navbar" aria-label="Primary">
     <div class="nav-left">
-      <button class="menu-btn mobile-menu-btn" type="button" aria-expanded="false" aria-label="Open navigation menu">
-        <svg class="icon icon-stroke" aria-hidden="true">
-          <use href="#i-bars" />
-        </svg> MENU
-      </button>
+        <button class="menu-btn mobile-menu-btn" type="button" aria-expanded="false" aria-label="Open navigation menu">
+            <svg class="icon icon-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <span>MENU</span>
+        </button>
     </div>
 
     <div class="nav-center">
-      <a href="index.html" class="logo">
-        <img src="images/logo for dark sections.webp" alt="Innovaition" class="logo-img" width="160" height="40">
-      </a>
+        <a href="index.html" class="logo" aria-label="Innovaition Home">
+            <img src="images/logo for dark sections.webp" alt="Innovaition" class="logo-img logo-dark-bg" width="160"
+                height="40">
+            <img src="images/logo for white sections.webp" alt="Innovaition" class="logo-img logo-light-bg" width="160"
+                height="40">
+        </a>
     </div>
 
     <div class="nav-right">
-      <div class="nav-avatar"></div>
-      <a href="contact.html" class="cta-pill cta-pill-sm">
-        <span class="cta-pill-text">Book a call</span>
-        <span class="cta-pill-icon" aria-hidden="true">
-          <svg class="icon icon-stroke" width="12" height="12">
-            <use href="#i-arrow-ur" />
-          </svg>
-        </span>
-      </a>
+        <a href="contact.html" class="cta-pill cta-pill-sm">
+            <span class="cta-pill-text">Book a call</span>
+            <span class="cta-pill-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                </svg>
+            </span>
+        </a>
     </div>
-  </nav>
+</nav>
 
-  <div class="menu-overlay" aria-hidden="true">
+<div class="menu-overlay ai-menu-overlay" aria-hidden="true">
+    <div class="ai-menu-backdrop" aria-hidden="true"></div>
     <div class="menu-grid">
-      <div class="menu-col-left">
-        <ul class="menu-nav-list">
-          <li class="menu-nav-item"><a href="index.html">HOME <svg class="icon icon-stroke" aria-hidden="true">
-                <use href="#i-arrow-ur" />
-              </svg></a></li>
-          <li class="menu-nav-item"><a href="about.html">ABOUT US <svg class="icon icon-stroke" aria-hidden="true">
-                <use href="#i-arrow-ur" />
-              </svg></a></li>
-          <li class="menu-nav-item"><a href="services.html">SERVICES <svg class="icon icon-stroke" aria-hidden="true">
-                <use href="#i-arrow-ur" />
-              </svg></a></li>
-          <li class="menu-nav-item"><a href="industries.html">INDUSTRIES <svg class="icon icon-stroke"
-                aria-hidden="true">
-                <use href="#i-arrow-ur" />
-              </svg></a></li>
-          <li class="menu-nav-item"><a href="blog.html">BLOG <svg class="icon icon-stroke" aria-hidden="true">
-                <use href="#i-arrow-ur" />
-              </svg></a></li>
-          <li class="menu-nav-item"><a href="contact.html">CONTACT US <svg class="icon icon-stroke" aria-hidden="true">
-                <use href="#i-arrow-ur" />
-              </svg></a></li>
-        </ul>
-      </div>
-      <div class="menu-col-right">
-        <div class="menu-info-top">
-          <h3 class="menu-vision-text">Discover the vision and<br>values driving Innovaition<br>forward</h3>
-          <div class="menu-globe-widget">
-            <svg class="icon icon-stroke" aria-hidden="true">
-              <use href="#i-globe" />
-            </svg>
-            <span class="coords">50.876° N, 114.009° W</span>
-          </div>
+        <div class="menu-col-left">
+            <ul class="menu-nav-list">
+                <li class="menu-nav-item">
+                    <a href="index.html">
+                        <span class="menu-nav-left-wrap"><span class="menu-idx">01</span> HOME</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="menu-nav-item">
+                    <a href="about.html">
+                        <span class="menu-nav-left-wrap"><span class="menu-idx">02</span> ABOUT US</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="menu-nav-item">
+                    <a href="services.html">
+                        <span class="menu-nav-left-wrap"><span class="menu-idx">03</span> AI ARCHITECTURE</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="menu-nav-item">
+                    <a href="industries.html">
+                        <span class="menu-nav-left-wrap"><span class="menu-idx">04</span> INDUSTRIES</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="menu-nav-item">
+                    <a href="blog.html">
+                        <span class="menu-nav-left-wrap"><span class="menu-idx">05</span> INTELLIGENCE &amp; BLOG</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="menu-nav-item">
+                    <a href="contact.html">
+                        <span class="menu-nav-left-wrap"><span class="menu-idx">06</span> CONTACT ENGINEERS</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                </li>
+            </ul>
         </div>
-        <div class="menu-info-bottom">
-          <div class="menu-contact-grid">
-            <div class="location-block">
-              <span class="meta-label">LOCATION</span>
-              <p>Calgary, Alberta, Canada</p>
-              <h2 id="menuTime" class="menu-time">00:00 AM</h2>
+
+        <div class="menu-col-right">
+            <div class="menu-info-top">
+                <div class="ai-menu-status-pill">
+                    <span class="ai-menu-dot" aria-hidden="true"></span>
+                    <span>AUTONOMOUS SYSTEMS &bull; ONLINE</span>
+                </div>
+                <h3 class="menu-vision-text">Autonomous AI infrastructure<br>engineered for real-world<br>local
+                    operators.</h3>
+                <div class="menu-globe-widget">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                    <span class="coords">NODE // 50.876° N, 114.009° W</span>
+                </div>
+
+                <div class="ai-menu-ecosystems" aria-label="Industry Ecosystems">
+                    <a href="industry-clinics.html" class="ai-menu-eco-chip">Clinics &amp; MedSpas</a>
+                    <a href="industry-salons.html" class="ai-menu-eco-chip">Salons &amp; Barbers</a>
+                    <a href="industry-services.html" class="ai-menu-eco-chip">Home Services</a>
+                </div>
             </div>
-            <div class="contact-block">
-              <span class="meta-label">CONTACT ON</span>
-              <p><a href="tel:+18554612447">(855) 461-2447</a></p>
-              <a href="mailto:growth@innovaition.ca" class="menu-email">GROWTH@INNOVAITION.CA</a>
+
+            <div class="menu-info-bottom">
+                <div class="menu-contact-grid">
+                    <div class="location-block">
+                        <span class="meta-label">// HEADQUARTERS</span>
+                        <p>Calgary, Alberta, Canada</p>
+                        <h2 id="menuTime" class="menu-time">00:00 AM</h2>
+                    </div>
+                    <div class="contact-block">
+                        <span class="meta-label">// DIRECT ACCESS</span>
+                        <p><a href="tel:+18554612447">(855) 461-2447</a></p>
+                        <a href="mailto:growth@innovaition.ca" class="menu-email">GROWTH@INNOVAITION.CA</a>
+                    </div>
+                </div>
+
+                <div class="menu-social-row">
+                    <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/"
+                        target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/innovaition_ai/" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+                        aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                        </svg>
+                    </a>
+                    <a href="https://x.com/AI_InnovAItion" target="_blank" rel="noopener noreferrer"
+                        aria-label="X (Twitter)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" rel="noopener noreferrer"
+                        aria-label="Pinterest">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.threads.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+                        aria-label="Threads">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.google.com/search?q=innovAItion+Calgary" target="_blank"
+                        rel="noopener noreferrer" aria-label="Google Business Profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+                        </svg>
+                    </a>
+                </div>
             </div>
-          </div>
-          <div class="menu-social-row">
-            <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/" target="_blank"
-              rel="noopener noreferrer" aria-label="Facebook"><svg class="icon">
-                <use href="#i-fb" />
-              </svg></a>
-            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" rel="noopener noreferrer"
-              aria-label="Instagram"><svg class="icon">
-                <use href="#i-ig" />
-              </svg></a>
-            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
-              aria-label="TikTok"><svg class="icon">
-                <use href="#i-tt" />
-              </svg></a>
-            <a href="https://x.com/AI_InnovAItion" target="_blank" rel="noopener noreferrer"
-              aria-label="X (Twitter)"><svg class="icon">
-                <use href="#i-x" />
-              </svg></a>
-            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" rel="noopener noreferrer"
-              aria-label="Pinterest"><svg class="icon">
-                <use href="#i-pin" />
-              </svg></a>
-            <a href="https://www.threads.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
-              aria-label="Threads"><svg class="icon">
-                <use href="#i-threads" />
-              </svg></a>
-            <a href="https://www.google.com/search?q=innovAItion+Calgary" target="_blank" rel="noopener noreferrer"
-              aria-label="Google Business Profile"><svg class="icon">
-                <use href="#i-google" />
-              </svg></a>
-          </div>
         </div>
-      </div>
     </div>
-  </div>
+</div>
 
   <main>
+    <!-- 1. VERTICAL AI ECOSYSTEMS HERO -->
     <section class="pricing-hero-sec dark-theme section-framed">
       <div class="section-frame light-lines" aria-hidden="true">
-        <span class="sf-line top"></span><span class="sf-line left"></span><span class="sf-line right"></span>
-        <span class="sf-dia tl"></span><span class="sf-dia tr"></span>
+        <span class="sf-line left"></span><span class="sf-line right"></span>
       </div>
 
+      <!-- Desktop Interactive Waves + Zero-JS Mobile Neural Grid & Orbital Core -->
       <canvas id="hero-waves-canvas"></canvas>
-      <img decoding="async" src="images/new images/Luminous Swirl Art.webp" alt="" class="canvas-mobile-bg"
-        aria-hidden="true" width="768" height="1024">
+      <div class="ind-hero-ai-backdrop" aria-hidden="true">
+        <div class="ind-ai-grid"></div>
+        <div class="ind-ai-orb"></div>
+        <div class="ind-ai-ring ring-outer"></div>
+        <div class="ind-ai-ring ring-inner"></div>
+      </div>
 
       <div class="ph-content-wrapper">
-        <div class="ph-badge">
-          <svg class="icon icon-stroke" style="color: #22c55e;" aria-hidden="true">
-            <use href="#i-cube" />
-          </svg> AUTOMATION ECOSYSTEMS
+        <div class="ph-badge ai-status-badge">
+          <span class="ai-pulse-dot" aria-hidden="true"></span>
+          <span>DOMAIN-TRAINED AI ECOSYSTEMS &bull; ONLINE</span>
         </div>
 
         <h1 class="ph-title">
-          Industry-specific<br>
-          <span>automation solutions</span>
+          INDUSTRY-SPECIFIC<br>
+          <span>AI AUTOMATION</span>
         </h1>
 
-        <p class="ph-desc">We don't build generic bots. Choose your industry below to see how our custom ecosystems
-          integrate with your existing software to capture leads and eliminate admin work.</p>
+        <p class="ph-desc">We don't deploy generic chatbots. Select your industry below to inspect how our autonomous AI
+          pipelines integrate directly with your existing booking and accounting stack.</p>
 
         <div class="ph-btn-group">
-          <a href="#industries-grid" class="cta-pill">
+          <a href="#industries-grid" class="cta-pill cta-pill-ai">
             <span class="cta-pill-text">Select Your Industry</span>
+            <span class="cta-pill-icon" aria-hidden="true">
+              <svg class="icon icon-stroke" width="16" height="16">
+                <use href="#i-arrow-ur" />
+              </svg>
+            </span>
+          </a>
+          <a href="contact.html" class="cta-pill">
+            <span class="cta-pill-text">Book Stack Audit</span>
             <span class="cta-pill-icon" aria-hidden="true">
               <svg class="icon icon-stroke" width="16" height="16">
                 <use href="#i-arrow-ur" />
@@ -263,53 +353,45 @@
         </div>
 
         <ul class="ph-highlights">
-          <li>NO HIDDEN FEES</li>
-          <li>FLEXIBLE SCALING</li>
-          <li>TRANSPARENT PRICING</li>
+          <li><b>0%</b> HIDDEN API FEES</li>
+          <li><b>&lt;60s</b> LEAD RESPONSE</li>
+          <li><b>100%</b> TRANSPARENT PRICING</li>
         </ul>
       </div>
     </section>
 
+    <!-- 2. INDUSTRY ROUTING MATRIX -->
     <section class="pricing-section dark-theme section-framed" id="industries-grid">
       <div class="section-frame light-lines" aria-hidden="true">
-        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-          class="sf-line right"></span>
-        <span class="sf-dia tl"></span><span class="sf-dia tr"></span>
-        <span class="sf-dia bl"></span><span class="sf-dia br"></span>
-      </div>
-
-      <div class="horizontal-divider light-lines divider-flex">
-        <div class="line-seg"></div>
-        <div class="badge">CHOOSE YOUR PATH</div>
-        <div class="line-seg"></div>
-        <div class="diamond left"></div>
-        <div class="diamond right"></div>
+        <span class="sf-line left"></span><span class="sf-line right"></span>
       </div>
 
       <div class="pricing-header-row industries-header gs-reveal-up">
         <div class="pricing-title-block">
-          <h2 class="section-title">TAILORED ECOSYSTEMS</h2>
-          <p class="pricing-desc">Select your industry below to discover how our customized automation systems
-            streamline operations and capture leads.</p>
+          <span class="ai-mono-tag">// VERTICAL OPERATING LAYERS</span>
+          <h2 class="section-title">TAILORED AI ECOSYSTEMS</h2>
+          <p class="pricing-desc">Select your vertical below to inspect domain-trained workflows, software integrations,
+            and transparent monthly retainers.</p>
         </div>
       </div>
 
       <div class="pricing-grid industries-grid-wrapper">
         <div class="p-card dark p-card-anim" data-tab-label="Clinics">
           <div class="p-card-top">
+            <span class="ai-mono-tag">MODEL // 01 &bull; HEALTHCARE</span>
             <h3 class="p-plan-name">CLINICS &amp; MEDSPAS</h3>
-            <p class="p-plan-desc">HIPAA-compliant automation designed to handle patient bookings, waitlists, and
-              secure communications.</p>
+            <p class="p-plan-desc">HIPAA-compliant automation engineered to triage patient bookings, fill waitlist
+              cancellations, and secure practice communications.</p>
           </div>
 
-          <span class="included-title">CORE INTEGRATIONS</span>
+          <span class="included-title">// ACTIVE INTEGRATIONS</span>
           <ul class="p-features">
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
               </svg> JaneApp &amp; Cliniko Sync</li>
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
-              </svg> Secure EHR Middleware</li>
+              </svg> Encrypted EHR Middleware</li>
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
               </svg> Practitioner Commission Splitting</li>
@@ -317,7 +399,7 @@
 
           <div class="p-card-bot">
             <a href="industry-clinics.html" class="btn-custom-quote">
-              <span class="text">View Clinic Pricing</span>
+              <span class="text">View Clinic Architecture &amp; Pricing</span>
               <div class="icon" aria-hidden="true"><svg class="icon icon-stroke">
                   <use href="#i-arrow-r" />
                 </svg></div>
@@ -327,27 +409,28 @@
 
         <div class="p-card dark p-card-anim" data-tab-label="Salons">
           <div class="p-card-top">
+            <span class="ai-mono-tag">MODEL // 02 &bull; PERSONAL CARE</span>
             <h3 class="p-plan-name">SALONS &amp; BARBERS</h3>
-            <p class="p-plan-desc">Keep your chairs full with missed-call text-backs, VIP retention campaigns, and
-              automated review generation.</p>
+            <p class="p-plan-desc">Keep every chair booked on autopilot with IG DM booking bots, instant missed-call
+              text-backs, and automated 5-star review triggers.</p>
           </div>
 
-          <span class="included-title">CORE INTEGRATIONS</span>
+          <span class="included-title">// ACTIVE INTEGRATIONS</span>
           <ul class="p-features">
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
               </svg> Fresha &amp; Square Appointments</li>
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
-              </svg> Social Media Chatbots</li>
+              </svg> Instagram &amp; Web Booking AI</li>
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
-              </svg> POS to QuickBooks Sync</li>
+              </svg> Daily POS to QuickBooks Sync</li>
           </ul>
 
           <div class="p-card-bot">
             <a href="industry-salons.html" class="btn-custom-quote">
-              <span class="text">View Salon Pricing</span>
+              <span class="text">View Salon Architecture &amp; Pricing</span>
               <div class="icon" aria-hidden="true"><svg class="icon icon-stroke">
                   <use href="#i-arrow-r" />
                 </svg></div>
@@ -357,27 +440,28 @@
 
         <div class="p-card dark p-card-anim" data-tab-label="Home Services">
           <div class="p-card-top">
+            <span class="ai-mono-tag">MODEL // 03 &bull; FIELD TRADES</span>
             <h3 class="p-plan-name">HOME SERVICES</h3>
-            <p class="p-plan-desc">Stop doing admin in the truck. Capture leads instantly and automate your quoting and
-              invoicing process.</p>
+            <p class="p-plan-desc">Stop doing admin in the truck. 24/7 AI dispatchers qualify emergency calls, follow up
+              on open quotes, and push jobs straight into Jobber.</p>
           </div>
 
-          <span class="included-title">CORE INTEGRATIONS</span>
+          <span class="included-title">// ACTIVE INTEGRATIONS</span>
           <ul class="p-features">
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
-              </svg> Field Service Apps (Jobber)</li>
+              </svg> Jobber &amp; Housecall Pro Sync</li>
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
-              </svg> AI Emergency Dispatcher</li>
+              </svg> 24/7 AI Emergency Dispatcher</li>
             <li><svg class="icon icon-stroke" aria-hidden="true">
                 <use href="#i-chev-r" />
-              </svg> Automated SMS Estimating</li>
+              </svg> Automated SMS Quote Chasing</li>
           </ul>
 
           <div class="p-card-bot">
             <a href="industry-services.html" class="btn-custom-quote">
-              <span class="text">View Services Pricing</span>
+              <span class="text">View Trades Architecture &amp; Pricing</span>
               <div class="icon" aria-hidden="true"><svg class="icon icon-stroke">
                   <use href="#i-arrow-r" />
                 </svg></div>
@@ -387,29 +471,22 @@
       </div>
     </section>
 
-    <section class="faq-sec light-theme section-framed">
-      <div class="section-frame" aria-hidden="true">
-        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-          class="sf-line right"></span>
-        <span class="sf-dia tl"></span><span class="sf-dia tr"></span>
-        <span class="sf-dia bl"></span><span class="sf-dia br"></span>
-      </div>
-
-      <div class="horizontal-divider dark-lines divider-flex">
-        <div class="line-seg"></div>
-        <div class="badge">FREQUENTLY ASKED</div>
-        <div class="line-seg"></div>
-        <div class="diamond left"></div>
-        <div class="diamond right"></div>
+    <!-- 3. SPLIT-PANE FAQ CONSOLE (UNIFIED DARK AI) -->
+    <section class="faq-sec dark-theme section-framed">
+      <div class="section-frame light-lines" aria-hidden="true">
+        <span class="sf-line left"></span><span class="sf-line right"></span>
       </div>
 
       <div class="faq-container">
-        <h2 class="faq-title gs-reveal-up">ANSWERS TO<br>COMMON QUERIES</h2>
+        <div class="faq-header-wrap gs-reveal-up">
+          <span class="ai-mono-tag">// COMPATIBILITY &amp; PRICING FAQ</span>
+          <h2 class="faq-title">ANSWERS TO<br>COMMON QUERIES</h2>
+        </div>
 
         <div class="faq-split-layout gs-reveal-up">
           <div class="faq-left">
             <div class="faq-row-header">
-              <span>QUESTIONS</span>
+              <span>// SELECT QUERY</span>
             </div>
 
             <div class="faq-question-item active" data-target="ans-1" role="button" tabindex="0">
@@ -422,31 +499,31 @@
               <span>WHAT IF I DON'T USE JANEAPP OR FRESHA?</span> <i class="fa-solid fa-plus" aria-hidden="true"></i>
             </div>
             <div class="faq-question-item no-border" data-target="ans-4" role="button" tabindex="0">
-              <span>DO I OWN THE SOFTWARE?</span> <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>DO I OWN THE DATA AND CLIENT RECORDS?</span> <i class="fa-solid fa-plus" aria-hidden="true"></i>
             </div>
           </div>
 
           <div class="faq-right">
             <div class="faq-row-header desktop-only">
-              <span>ANSWERS</span>
+              <span>// SYSTEM RESPONSE</span>
             </div>
 
             <div class="faq-answer-display">
               <div class="faq-answer-text active" id="ans-1">
-                <p>While we specialize in Clinics, Salons, and Home Services, our core automation system can be adapted
-                  to almost any local service business. Book a discovery call to see if we are a fit.</p>
+                <p>While we pre-train ecosystems for Clinics, Salons, and Home Services, our core AI middleware adapts
+                  cleanly to almost any appointment-based local business. Book a discovery call to audit your stack.</p>
               </div>
               <div class="faq-answer-text" id="ans-2">
-                <p>No. Transparency is one of our core values. Our packages clearly outline the one-time build/setup
-                  fee and the ongoing monthly retainer for software hosting, optimization, and support.</p>
+                <p>No. Every industry package clearly specifies the one-time engineering build fee and the flat monthly
+                  retainer covering hosting, SMS segments, AI voice minutes, and ongoing optimization.</p>
               </div>
               <div class="faq-answer-text" id="ans-3">
-                <p>That is completely fine. We integrate with hundreds of software platforms via API and Webhooks.
-                  During our discovery call, we audit your specific tech stack to confirm compatibility.</p>
+                <p>Completely fine. We connect to hundreds of scheduling, POS, and CRM platforms via REST APIs and
+                  webhooks. On our discovery call, we verify exact compatibility with your current tools.</p>
               </div>
               <div class="faq-answer-text" id="ans-4">
-                <p>We build and host the ecosystem for you on our managed infrastructure. You retain 100% ownership of
-                  your data, leads, and client contacts while we handle the technical maintenance.</p>
+                <p>100%. We engineer and monitor the automation layer on managed infrastructure, while you retain full
+                  ownership of your phone numbers, client database, leads, and historical records.</p>
               </div>
             </div>
           </div>
@@ -454,66 +531,41 @@
       </div>
     </section>
 
+    <!-- 4. INITIALIZE DEPLOYMENT TERMINAL CTA (ZERO WEBGL / ZERO SVG FILTER LAG) -->
     <section class="cta-react-translated-sec dark-theme section-framed">
       <div class="section-frame light-lines" aria-hidden="true">
-        <span class="sf-line top"></span><span class="sf-line bottom"></span><span class="sf-line left"></span><span
-          class="sf-line right"></span>
-        <span class="sf-dia tl"></span><span class="sf-dia tr"></span>
-        <span class="sf-dia bl"></span><span class="sf-dia br"></span>
+        <span class="sf-line left"></span><span class="sf-line right"></span>
       </div>
 
-      <div class="horizontal-divider light-lines divider-flex">
-        <div class="line-seg"></div>
-        <div class="badge">LET'S CONNECT</div>
-        <div class="line-seg"></div>
-        <div class="diamond left"></div>
-        <div class="diamond right"></div>
+      <div class="ind-cta-backdrop" aria-hidden="true">
+        <div class="ind-cta-grid"></div>
+        <div class="ind-cta-glow"></div>
       </div>
-
-      <canvas id="cta-liquid-canvas"></canvas>
-      <img loading="lazy" decoding="async" src="images/new images/Ethereal Light Abstract.webp" alt=""
-        class="canvas-mobile-bg" aria-hidden="true" width="768" height="1024">
 
       <div class="react-glass-card gs-reveal-up">
-        <h2 class="react-title">Ready to Transform?</h2>
-        <p class="react-desc">Stop losing leads and working late into the night. Let us build the automation ecosystem
-          that gives you your life back.</p>
-
-        <div class="react-ping-badge">
-          <span class="ping-wrapper">
-            <span class="ping-anim"></span>
-            <span class="ping-core"></span>
-          </span>
-          <p>Available for New Projects</p>
+        <div class="ai-console-header" style="width: 100%;">
+          <div class="ai-console-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="ai-console-title">deployment-node // calgary-ab</span>
+          <span class="ai-live-pill">READY</span>
         </div>
 
-        <div class="react-btn-wrap">
-          <a href="contact.html" class="liquid-button">
-            <div class="liquid-button-bg"></div>
-            <div class="liquid-button-glass"></div>
-            <span>Book a Discovery Call</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
+        <div class="react-card-body">
+          <h2 class="react-title">READY TO DEPLOY?</h2>
+          <p class="react-desc">Stop losing callers to voicemail and doing admin late into the night. Let our Calgary
+            engineers build the autonomous AI layer around your business.</p>
 
-  <footer class="footer-section dark-theme">
-    <div class="footer-watermark" aria-hidden="true">innovAItion</div>
+          <div class="react-ping-badge">
+            <span class="ping-wrapper">
+              <span class="ping-anim"></span>
+              <span class="ping-core"></span>
+            </span>
+            <p>Accepting New Deployments &bull; Q1 Onboarding Open</p>
+          </div>
 
-    <div class="footer-framed-box gs-reveal-up">
-      <div class="footer-top">
-        <div class="footer-col brand-col">
-          <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition"
-            class="fm-footer-logo" width="160" height="40">
-          <p style="font-size: 1.1rem; color: #888; line-height: 1.5;"><strong
-              style="color: #fff; font-weight: 600;">End-to-end AI automation for local
-              businesses.</strong> Built to eliminate admin work and fill your calendar.</p>
-          <div class="book-call-wrap" style="margin-top: 30px;">
-            <p
-              style="font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 15px;">
-              Ready to transform your operations?</p>
-            <a href="contact.html" class="cta-pill">
+          <div class="react-btn-wrap">
+            <a href="contact.html" class="cta-pill cta-pill-ai">
               <span class="cta-pill-text">Book a Discovery Call</span>
               <span class="cta-pill-icon" aria-hidden="true">
                 <svg class="icon icon-stroke" width="16" height="16">
@@ -523,105 +575,164 @@
             </a>
           </div>
         </div>
-
-        <div class="footer-col links-col">
-          <span class="footer-label">COMPANY</span>
-          <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="industries.html">Industries</a></li>
-            <li><a href="blog.html">Insights &amp; Blog</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col links-col">
-          <span class="footer-label">INDUSTRIES</span>
-          <ul class="footer-links">
-            <li><a href="industry-clinics.html">Clinics &amp; MedSpas</a></li>
-            <li><a href="industry-salons.html">Salons &amp; Barbers</a></li>
-            <li><a href="industry-services.html">Home Services</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col links-col">
-          <span class="footer-label">LEGAL</span>
-          <ul class="footer-links">
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
-            <li><a href="cookie-policy.html">Cookie Policy</a></li>
-          </ul>
-        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="footer-bottom">
-        <div class="footer-bot-col">
-          <span class="footer-label">CONTACT</span>
-          <p style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 5px;">
-            <a href="tel:+18554612447" style="color: inherit; text-decoration: none;">(855) 461-2447</a>
-          </p>
-          <a href="mailto:growth@innovaition.ca"
-            style="font-size: 1.3rem; font-weight: 700; color: #fff; text-transform: uppercase;">GROWTH@INNOVAITION.CA</a>
+  <footer class="footer-section ai-footer dark-theme">
+    <div class="ai-footer-backdrop" aria-hidden="true"></div>
+    <div class="footer-watermark" aria-hidden="true">innovAItion</div>
+
+    <div class="footer-framed-box gs-reveal-up">
+        <!-- Top Telemetry Status Bar -->
+        <div class="ai-footer-statusbar">
+            <div class="ai-footer-status-left">
+                <span class="ai-footer-dot" aria-hidden="true"></span>
+                <span>ALL AI PIPELINES OPERATIONAL &bull; NODE: CALGARY, AB (50.876° N, 114.009° W)</span>
+            </div>
+            <span class="ai-footer-status-right">24/7 VOICE &amp; SMS DISPATCH &bull; ENCRYPTED SYNC</span>
         </div>
 
-        <div class="footer-bot-col">
-          <span class="footer-label">LOCATION</span>
-          <p style="font-size: 0.95rem; color: #aaa; line-height: 1.5; font-weight: 500;">Proudly based in
-            Calgary, Alberta, Canada.<br>Serving clients across North America.</p>
+        <!-- Main 4-Column Command Grid -->
+        <div class="footer-top">
+            <div class="footer-col brand-col">
+                <a href="index.html" aria-label="Innovaition Home">
+                    <img loading="lazy" decoding="async" src="images/logo for dark sections.webp" alt="Innovaition"
+                        class="fm-footer-logo" width="160" height="44">
+                </a>
+                <p class="ai-footer-tagline">
+                    <strong>Autonomous AI infrastructure for local businesses.</strong> Engineered to sync with your
+                    existing
+                    software, capture every missed call, and eliminate manual admin.
+                </p>
+                <a href="contact.html" class="cta-pill">
+                    <span class="cta-pill-text">Book a Discovery Call</span>
+                    <span class="cta-pill-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+
+            <div class="footer-col links-col">
+                <span class="footer-label">// PLATFORM</span>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">AI Architecture</a></li>
+                    <li><a href="industries.html">Industries Overview</a></li>
+                    <li><a href="blog.html">Intelligence &amp; Blog</a></li>
+                    <li><a href="contact.html">Contact Engineers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col links-col">
+                <span class="footer-label">// ECOSYSTEMS</span>
+                <ul class="footer-links">
+                    <li><a href="industry-clinics.html">Clinics &amp; MedSpas <span
+                                class="ai-footer-subtag">JaneApp</span></a></li>
+                    <li><a href="industry-salons.html">Salons &amp; Barbers <span
+                                class="ai-footer-subtag">Fresha</span></a></li>
+                    <li><a href="industry-services.html">Home Services <span class="ai-footer-subtag">Jobber</span></a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-col links-col">
+                <span class="footer-label">// DIRECT ACCESS</span>
+                <div class="ai-footer-contact-list">
+                    <a href="tel:+18554612447" class="ai-footer-direct-link">(855) 461-2447</a>
+                    <a href="mailto:growth@innovaition.ca" class="ai-footer-direct-link">GROWTH@INNOVAITION.CA</a>
+                </div>
+                <p class="ai-footer-hq">Headquartered in Calgary, Alberta.<br>Deploying across Canada &amp; the US.</p>
+
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/"
+                        target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/innovaition_ai/" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+                        aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                        </svg>
+                    </a>
+                    <a href="https://x.com/AI_InnovAItion" target="_blank" rel="noopener noreferrer"
+                        aria-label="X (Twitter)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" rel="noopener noreferrer"
+                        aria-label="Pinterest">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.threads.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
+                        aria-label="Threads">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.google.com/search?q=innovAItion+Calgary" target="_blank"
+                        rel="noopener noreferrer" aria-label="Google Business Profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
         </div>
 
-        <div class="footer-bot-col">
-          <span class="footer-label">SOCIAL</span>
-          <div class="footer-socials">
-            <a href="https://www.facebook.com/people/Innovaition-AI-Business-Automation/61585516141947/" target="_blank"
-              rel="noopener noreferrer" aria-label="Facebook"><svg class="icon">
-                <use href="#i-fb" />
-              </svg></a>
-            <a href="https://www.instagram.com/innovaition_ai/" target="_blank" rel="noopener noreferrer"
-              aria-label="Instagram"><svg class="icon">
-                <use href="#i-ig" />
-              </svg></a>
-            <a href="https://www.tiktok.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
-              aria-label="TikTok"><svg class="icon">
-                <use href="#i-tt" />
-              </svg></a>
-            <a href="https://x.com/AI_InnovAItion" target="_blank" rel="noopener noreferrer"
-              aria-label="X (Twitter)"><svg class="icon">
-                <use href="#i-x" />
-              </svg></a>
-            <a href="https://ca.pinterest.com/innovAItion_AI/" target="_blank" rel="noopener noreferrer"
-              aria-label="Pinterest"><svg class="icon">
-                <use href="#i-pin" />
-              </svg></a>
-            <a href="https://www.threads.com/@innovaition_ai" target="_blank" rel="noopener noreferrer"
-              aria-label="Threads"><svg class="icon">
-                <use href="#i-threads" />
-              </svg></a>
-            <a href="https://www.google.com/search?q=innovAItion+Calgary" target="_blank" rel="noopener noreferrer"
-              aria-label="Google Business Profile"><svg class="icon">
-                <use href="#i-google" />
-              </svg></a>
-          </div>
+        <!-- Bottom Legal & Copyright Bar -->
+        <div class="ai-footer-bottom-bar">
+            <span>© 2026 INNOVAITION INC. ALL RIGHTS RESERVED.</span>
+            <div class="ai-footer-legal-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="cookie-policy.html">Cookie Policy</a>
+            </div>
         </div>
-
-        <div class="footer-bot-col">
-          <span class="footer-label">LEGAL</span>
-          <p style="font-size: 0.85rem; color: #888; line-height: 1.6;">© 2026 INNOVAITION.<br>All rights reserved.</p>
-        </div>
-      </div>
     </div>
-  </footer>
+</footer>
 
-  <!-- Deferred Script Chain -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Lightweight Script Chain (Drops ~600KB Three.js + SVG feTurbulence filter lag; keeps GSAP + 2D Hero Waves) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/glowy-waves.js"></script>
 
-  <!-- Deferred LeadConnector chat widget -->
+  <!-- Keyboard FAQ Support + Deferred LeadConnector Chat -->
   <script>
     (function () {
+      document.querySelectorAll('.faq-question-item').forEach((item) => {
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            item.click();
+          }
+        });
+      });
+
       function loadChat() {
         if (document.getElementById('leadconnector-widget')) return;
         const s = document.createElement('script');
@@ -636,8 +747,8 @@
         if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: delay });
         else setTimeout(fn, delay);
       }
-      if (document.readyState === 'complete') defer(loadChat, 2500);
-      else window.addEventListener('load', function () { defer(loadChat, 2500); });
+      if (document.readyState === 'complete') defer(loadChat, 3000);
+      else window.addEventListener('load', function () { defer(loadChat, 3000); });
     })();
   </script>
 </body>
