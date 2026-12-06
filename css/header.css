@@ -1,6 +1,7 @@
 /* ==========================================================================
    INNOVAITION — SHARED AI COMMAND HEADER & MENU OVERLAY (css/header.css)
    Fixes: Solid Header Mask When Menu Scrolls + Overflow-Safe Mobile Navbar
+   + Full-Width Thumb-Zone Mobile Discovery Call CTA
    ========================================================================== */
 
 /* ===== 1. TOP NAVBAR ===== */
@@ -287,6 +288,11 @@ body.light-theme:not(.menu-locked) .ai-navbar .cta-pill-icon {
     transform: translate(4px, -4px);
 }
 
+/* Hide Mobile Drawer CTA on Desktop (Desktop already has top-right CTA pill) */
+.mobile-menu-cta-wrap {
+    display: none;
+}
+
 /* Right Telemetry & Direct Access Column */
 .ai-menu-overlay .menu-col-right {
     padding: 56px 0 56px 64px !important;
@@ -559,13 +565,50 @@ body.light-theme:not(.menu-locked) .ai-navbar .cta-pill-icon {
     }
 
     .ai-menu-overlay .menu-col-left {
-        padding: 20px 0 !important;
+        padding: 20px 0 26px !important;
     }
 
     .ai-menu-overlay .menu-nav-item a {
         padding: 16px 4px;
         font-size: 1.35rem;
         white-space: normal;
+    }
+
+    /* Full-Width High-Contrast Mobile Booking Button */
+    .mobile-menu-cta-wrap {
+        display: block;
+        margin-top: 22px;
+        width: 100%;
+    }
+
+    .mobile-menu-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 16px 24px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8 0%, #22d3ee 100%);
+        color: #030712 !important;
+        font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        box-shadow: 0 8px 28px rgba(56, 189, 248, 0.32);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mobile-menu-cta svg {
+        width: 18px;
+        height: 18px;
+        stroke: #030712;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu-cta:active {
+        transform: scale(0.98);
     }
 
     .ai-menu-overlay .menu-col-right {
